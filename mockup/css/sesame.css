@@ -561,10 +561,10 @@ a.person:hover .person-name { text-decoration: underline; }
   min-height: 100vh;
   display: grid; place-items: center;
   padding: 4vh 20px; padding: 4dvh 20px;
-  background-color: #12452f;
+  background-color: #0c3523;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 80% 70% at 50% 42%, #22694a 0%, #144a32 50%, #082a1c 100%);
+    radial-gradient(ellipse 80% 70% at 50% 42%, #185638 0%, #0e3a27 50%, #051c12 100%);
   background-blend-mode: soft-light, normal;
 }
 
@@ -579,12 +579,13 @@ a.person:hover .person-name { text-decoration: underline; }
 }
 
 .receipt {
+  --receipt-ink: #131a33; /* dark navy, like a blue-ink receipt printer */
   --tooth: 1.1em;
   aspect-ratio: 402 / 874;
   display: flex; flex-direction: column; justify-content: space-between;
   padding: calc(var(--tooth) + 1.9em) 2em;
   background: #fff;
-  color: #000;
+  color: var(--receipt-ink);
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   font-size: clamp(11px, 3.9cqw, 20px); line-height: 1.5;
   text-transform: uppercase; letter-spacing: 0.04em;
@@ -598,54 +599,73 @@ a.person:hover .person-name { text-decoration: underline; }
 }
 
 .receipt-head { text-align: center; }
-.receipt-logo { font-size: 2.6em; margin: 0 auto 0.25em; fill: #000; }
-.receipt-title { font-size: 1.7em; font-weight: 700; letter-spacing: 0.3em; margin-bottom: 0.3em; }
+.receipt .as-is { text-transform: none; }
+.receipt-logo { font-size: 2.6em; margin: 0 auto 0.25em; fill: var(--receipt-ink); }
+/* letter-spacing also adds a gap after the last letter; text-indent balances it so centered text is centered */
+.receipt-title { font-size: 1.7em; font-weight: 700; letter-spacing: 0.3em; text-indent: 0.3em; margin-bottom: 0.3em; }
 
-.receipt-rule { width: 100%; margin: 0.6em 0; border: 0; border-top: 1.5px dashed #000; }
+.receipt-rule { width: 100%; margin: 0.6em 0; border: 0; border-top: 1px solid var(--receipt-ink); } /* thinner than the field lines */
 
 .receipt-form { display: grid; gap: 1.1em; }
 
-/* a line item: label on the left, value on the right, dots between */
-.receipt-line { display: flex; align-items: baseline; gap: 0.75em; }
-.receipt-line label { flex: none; }
+/* a field: label on top at the left, value below on the right, over a signature line */
+.receipt-line { display: grid; gap: 0.2em; }
 .receipt-line input {
-  flex: 1; min-width: 0;
+  width: 100%; min-width: 0;
   padding: 0.15em 0;
-  border: 0; border-bottom: 1.5px dotted #000; border-radius: 0;
-  background: none; color: #000;
+  border: 0; border-bottom: 1.5px solid var(--receipt-ink); border-radius: 0;
+  background: none; color: var(--receipt-ink);
   font: inherit; text-align: right; letter-spacing: 0.04em;
 }
-.receipt-line input:focus { outline: none; border-bottom-style: solid; }
+.receipt-line input:focus { outline: none; box-shadow: 0 1.5px 0 var(--receipt-ink); } /* thicker line while typing */
+.receipt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
 
-.receipt-check { display: flex; align-items: center; gap: 0.75em; cursor: pointer; }
-.receipt-check input { width: 1.15em; height: 1.15em; margin: 0; accent-color: #000; }
+.receipt-check { display: flex; align-items: flex-start; gap: 0.75em; cursor: pointer; }
+.receipt-check input { width: 1.15em; height: 1.15em; margin: 0.17em 0 0; flex: none; accent-color: var(--receipt-ink); }
 
 .receipt-btn {
   display: grid; place-items: center;
   width: 100%; height: 3.2em;
-  border: 1.5px dashed #000; border-radius: 0;
-  background: #fff; color: #000;
-  font: inherit; font-weight: 700; letter-spacing: 0.2em; text-transform: inherit;
+  border: 1.5px solid var(--receipt-ink); border-radius: 0;
+  background: #fff; color: var(--receipt-ink);
+  font: inherit; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; text-transform: inherit;
   text-decoration: none;
   cursor: pointer;
 }
-.receipt-btn:hover { background: #f2f2f2; }
-.receipt-btn-solid { margin-top: 0.45em; border-style: solid; background: #000; color: #fff; }
-.receipt-btn-solid:hover { background: #333; }
-.receipt-btn:focus-visible, .receipt-check input:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.receipt-btn:hover { background: #eef0f6; }
+.receipt-btn-solid { margin-top: 0.45em; background: var(--receipt-ink); color: #fff; }
+.receipt-btn-solid:hover { background: #26315a; }
+.receipt-btn:focus-visible, .receipt-check input:focus-visible { outline: 2px solid var(--receipt-ink); outline-offset: 3px; }
 
 .receipt-error { text-align: center; font-weight: 700; }
 
+/* page heading under the first rule, e.g. NEW ACCOUNT */
+.receipt-heading { text-align: center; }
+.receipt-heading h1 { font-size: 1.15em; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; }
+.receipt-note { font-size: 0.85em; text-align: center; }
+
+/* a rubber stamp, like PAID on a receipt */
+.receipt-signedout { text-align: center; }
+.receipt-stamp {
+  width: fit-content; margin: 0 auto 1.2em;
+  padding: 0.3em 0.7em;
+  border: 4px double var(--receipt-ink);
+  font-size: 1.8em; font-weight: 800; letter-spacing: 0.15em; text-indent: 0.15em;
+  transform: rotate(-6deg);
+}
+
 .receipt-links { display: flex; justify-content: space-between; gap: 1em; font-size: 0.92em; }
-.receipt-links a { color: #000; text-underline-offset: 3px; }
+.receipt-links a { color: var(--receipt-ink); text-underline-offset: 3px; }
+.receipt-links-center { justify-content: center; }
 
 .barcode {
   height: 3.6em; width: 78%; margin: 0 auto;
   background: repeating-linear-gradient(90deg,
-    #000 0 2px, #fff 2px 4px, #000 4px 5px, #fff 5px 8px, #000 8px 11px, #fff 11px 12px,
-    #000 12px 13px, #fff 13px 16px, #000 16px 18px, #fff 18px 19px, #000 19px 20px, #fff 20px 23px);
+    var(--receipt-ink) 0 2px, #fff 2px 4px, var(--receipt-ink) 4px 5px, #fff 5px 8px, var(--receipt-ink) 8px 11px, #fff 11px 12px,
+    var(--receipt-ink) 12px 13px, #fff 13px 16px, var(--receipt-ink) 16px 18px, #fff 18px 19px, var(--receipt-ink) 19px 20px, #fff 20px 23px);
 }
-.receipt-foot { text-align: center; font-size: 0.92em; letter-spacing: 0.12em; }
+.receipt-foot { text-align: center; font-size: 0.92em; letter-spacing: 0.12em; text-indent: 0.12em; }
+.receipt-foot a { color: inherit; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

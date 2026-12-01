@@ -5,10 +5,10 @@
  * "signed in" is only a flag in browser storage. It exists so clicking through
  * the mockup feels like using the app.
  *
- * Demo account: ari / sesame (filled in on the sign-in page)
+ * Demo account: ari (or ari@vhumantech.com) / sesame, filled in on the sign-in page
  */
 (function () {
-  var USERNAMES = ['ari'];
+  var USERNAMES = ['ari', 'ari@vhumantech.com']; // username or work email
   var PASSWORD = 'sesame';
   var KEY = 'sesame-demo-signed-in';
   var PUBLIC_PAGES = ['index.html', 'register.html', 'forgot-password.html', 'logout.html'];
