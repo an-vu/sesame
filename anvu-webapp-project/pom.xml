@@ -5,7 +5,7 @@
     <artifactId>anvu-webapp-project</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>war</packaging>
-    <name>anvu-webapp-project-1.0-SNAPSHOT</name>
+    <name>Sesame</name>
     
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

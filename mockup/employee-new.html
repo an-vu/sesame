@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add employee – Sesame</title>
+  <link rel="stylesheet" href="css/sesame.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(25 12 12)" d="M12 2c3.5 3.5 6 8 6 12a6 6 0 0 1-12 0c0-4 2.5-8.5 6-12Z"/></svg></span>
+        Sesame
+      </a>
+      <div class="org">
+        <span class="org-logo">CP</span>
+        <span><span class="org-name">Calder &amp; Pike</span><span class="org-meta">1,284 employees</span></span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="dashboard.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="employees.html" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.3a6.5 6.5 0 0 1 3 5.7"/></svg>
+          Employees
+        </a>
+        <a href="settings.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="me" href="settings.html">
+          <span class="avatar">JR</span>
+          <span class="me-text"><span class="me-name">Jordan Reyes</span><span class="me-role">HR administrator</span></span>
+        </a>
+        <nav class="nav" aria-label="Account">
+          <a href="logout.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3.5"/><path d="M15.5 16.5 20 12l-4.5-4.5"/><path d="M20 12H9"/></svg>
+            Sign out
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="employees.html">Employees</a><span aria-hidden="true">/</span><span aria-current="page">Add employee</span>
+      </nav>
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Add employee</h1>
+          <p class="page-sub">They'll get an email to set up their account. Employee IDs are assigned automatically.</p>
+        </div>
+      </div>
+
+      <form class="form-panel" action="employees.html">
+        <section class="form-section">
+          <div class="form-section-intro">
+            <h2>Personal details</h2>
+            <p>Shown on their profile and used to sign in.</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label class="label" for="first">First name</label>
+              <input class="input" id="first" name="first" type="text" required>
+            </div>
+            <div class="field">
+              <label class="label" for="last">Last name</label>
+              <input class="input" id="last" name="last" type="text" required>
+            </div>
+            <div class="field wide">
+              <label class="label" for="email">Work email</label>
+              <input class="input" id="email" name="email" type="email" placeholder="name@calderpike.com" required>
+            </div>
+            <div class="field">
+              <label class="label" for="phone">Phone <span class="optional">(optional)</span></label>
+              <input class="input" id="phone" name="phone" type="tel">
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="form-section-intro">
+            <h2>Job</h2>
+            <p>Where they sit in the organization.</p>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label class="label" for="department">Department</label>
+              <select class="input" id="department" name="department" required>
+                <option value="" selected>Choose a department</option>
+                <option>Customer support</option>
+                <option>Design</option>
+                <option>Engineering</option>
+                <option>Finance</option>
+                <option>Marketing</option>
+                <option>Operations</option>
+                <option>People</option>
+                <option>Sales</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="title">Job title</label>
+              <input class="input" id="title" name="title" type="text">
+            </div>
+            <div class="field">
+              <label class="label" for="manager">Manager</label>
+              <select class="input" id="manager" name="manager">
+                <option selected>No manager</option>
+                <option>Mei Tanaka</option>
+                <option>Hannah Whitaker</option>
+                <option>Tomás Rivera</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="location">Location</label>
+              <select class="input" id="location" name="location">
+                <option selected>Chicago office</option>
+                <option>Milwaukee office</option>
+                <option>Remote</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="start">Start date</label>
+              <input class="input" id="start" name="start" type="date" value="2026-12-14">
+            </div>
+            <fieldset class="wide">
+              <legend class="label">Employment type</legend>
+              <div class="inline-choices">
+                <label class="check"><input type="radio" name="type" checked> Full-time</label>
+                <label class="check"><input type="radio" name="type"> Part-time</label>
+                <label class="check"><input type="radio" name="type"> Contractor</label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <div class="form-section-intro">
+            <h2>Access</h2>
+            <p>What they can see and change in Sesame. You can change this later.</p>
+          </div>
+          <div class="fields">
+            <fieldset class="wide">
+              <legend class="label">Role</legend>
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="role" checked>
+                  <span><strong>Member</strong><span>Can view the directory and edit their own profile.</span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="role">
+                  <span><strong>Manager</strong><span>Can also view and edit people in their department.</span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="role">
+                  <span><strong>Administrator</strong><span>Full access, including roles, settings, and deactivating accounts.</span></span>
+                </label>
+              </div>
+            </fieldset>
+            <label class="check wide"><input type="checkbox" name="invite" checked> Send the invite email now</label>
+          </div>
+        </section>
+
+        <div class="form-foot">
+          <a class="btn" href="employees.html">Cancel</a>
+          <button class="btn btn-primary" type="submit">Add employee</button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

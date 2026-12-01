@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employees – Sesame</title>
+  <link rel="stylesheet" href="css/sesame.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(25 12 12)" d="M12 2c3.5 3.5 6 8 6 12a6 6 0 0 1-12 0c0-4 2.5-8.5 6-12Z"/></svg></span>
+        Sesame
+      </a>
+      <div class="org">
+        <span class="org-logo">CP</span>
+        <span><span class="org-name">Calder &amp; Pike</span><span class="org-meta">1,284 employees</span></span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="dashboard.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="employees.html" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.3a6.5 6.5 0 0 1 3 5.7"/></svg>
+          Employees
+        </a>
+        <a href="settings.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="me" href="settings.html">
+          <span class="avatar">JR</span>
+          <span class="me-text"><span class="me-name">Jordan Reyes</span><span class="me-role">HR administrator</span></span>
+        </a>
+        <nav class="nav" aria-label="Account">
+          <a href="logout.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3.5"/><path d="M15.5 16.5 20 12l-4.5-4.5"/><path d="M20 12H9"/></svg>
+            Sign out
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Employees</h1>
+          <p class="page-sub">Everyone with a Sesame account at Calder &amp; Pike.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19h14"/></svg>
+            Export CSV
+          </button>
+          <a class="btn btn-primary" href="employee-new.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add employee
+          </a>
+        </div>
+      </div>
+
+      <section class="panel">
+        <nav class="tabs" aria-label="Filter by status">
+          <a href="employees.html" aria-current="page">All <span class="count">1,284</span></a>
+          <a href="employees.html">Active <span class="count">1,180</span></a>
+          <a href="employees.html">On leave <span class="count">52</span></a>
+          <a href="employees.html">Invited <span class="count">12</span></a>
+          <a href="employees.html">Locked <span class="count">3</span></a>
+          <a href="employees.html">Deactivated <span class="count">37</span></a>
+        </nav>
+
+        <div class="filters">
+          <form class="search" role="search" action="employees.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+            <label class="sr-only" for="q">Search employees</label>
+            <input class="input" id="q" name="q" type="search" placeholder="Search by name, email, or ID">
+          </form>
+          <label class="sr-only" for="department">Department</label>
+          <select class="input" id="department" name="department">
+            <option>All departments</option>
+            <option>Customer support</option>
+            <option>Design</option>
+            <option>Engineering</option>
+            <option>Finance</option>
+            <option>Marketing</option>
+            <option>Operations</option>
+            <option>People</option>
+            <option>Sales</option>
+          </select>
+          <label class="sr-only" for="role">Role</label>
+          <select class="input" id="role" name="role">
+            <option>All roles</option>
+            <option>Administrator</option>
+            <option>Manager</option>
+            <option>Member</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" aria-label="Select all on this page"></th>
+                <th>Name</th>
+                <th>Employee ID</th>
+                <th>Department</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last active</th>
+                <th class="col-end"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Priya Raman"></td>
+                <td><a class="person" href="employee.html"><span class="avatar">PR</span><span><span class="person-name">Priya Raman</span><span class="sub">priya.raman@calderpike.com</span></span></a></td>
+                <td>E-10482</td>
+                <td>Engineering<span class="sub">Senior software engineer</span></td>
+                <td>Manager</td>
+                <td><span class="status status-active">Active</span></td>
+                <td class="muted">12 minutes ago</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Marcus Bell"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-blue">MB</span><span><span class="person-name">Marcus Bell</span><span class="sub">marcus.bell@calderpike.com</span></span></a></td>
+                <td>E-10377</td>
+                <td>Sales<span class="sub">Account executive</span></td>
+                <td>Member</td>
+                <td><span class="status status-active">Active</span></td>
+                <td class="muted">1 hour ago</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Sofia Lindqvist"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-rose">SL</span><span><span class="person-name">Sofia Lindqvist</span><span class="sub">sofia.lindqvist@calderpike.com</span></span></a></td>
+                <td>E-10291</td>
+                <td>Design<span class="sub">Product designer</span></td>
+                <td>Member</td>
+                <td><span class="status status-leave">On leave</span></td>
+                <td class="muted">Oct 9</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Daniel Okafor"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-green">DO</span><span><span class="person-name">Daniel Okafor</span><span class="sub">daniel.okafor@calderpike.com</span></span></a></td>
+                <td>E-10655</td>
+                <td>Finance<span class="sub">Financial analyst</span></td>
+                <td>Member</td>
+                <td><span class="status status-active">Active</span></td>
+                <td class="muted">3 hours ago</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Mei Tanaka"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-violet">MT</span><span><span class="person-name">Mei Tanaka</span><span class="sub">mei.tanaka@calderpike.com</span></span></a></td>
+                <td>E-10118</td>
+                <td>Engineering<span class="sub">Engineering manager</span></td>
+                <td>Manager</td>
+                <td><span class="status status-active">Active</span></td>
+                <td class="muted">Yesterday</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Lucas Moreau"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-stone">LM</span><span><span class="person-name">Lucas Moreau</span><span class="sub">lucas.moreau@calderpike.com</span></span></a></td>
+                <td>E-10871</td>
+                <td>Operations<span class="sub">Logistics coordinator</span></td>
+                <td>Member</td>
+                <td><span class="status status-invited">Invited</span></td>
+                <td class="muted">Never</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Hannah Whitaker"></td>
+                <td><a class="person" href="employee.html"><span class="avatar">HW</span><span><span class="person-name">Hannah Whitaker</span><span class="sub">hannah.whitaker@calderpike.com</span></span></a></td>
+                <td>E-10204</td>
+                <td>People<span class="sub">HR business partner</span></td>
+                <td>Administrator</td>
+                <td><span class="status status-active">Active</span></td>
+                <td class="muted">26 minutes ago</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Omar Haddad"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-blue">OH</span><span><span class="person-name">Omar Haddad</span><span class="sub">omar.haddad@calderpike.com</span></span></a></td>
+                <td>E-10533</td>
+                <td>Engineering<span class="sub">Site reliability engineer</span></td>
+                <td>Member</td>
+                <td><span class="status status-locked">Locked</span></td>
+                <td class="muted">Today, 9:58 AM</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Grace Kim"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-green">GK</span><span><span class="person-name">Grace Kim</span><span class="sub">grace.kim@calderpike.com</span></span></a></td>
+                <td>E-10719</td>
+                <td>Marketing<span class="sub">Content strategist</span></td>
+                <td>Member</td>
+                <td><span class="status status-active">Active</span></td>
+                <td class="muted">Yesterday</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+              <tr>
+                <td class="col-check"><input type="checkbox" aria-label="Select Tomás Rivera"></td>
+                <td><a class="person" href="employee.html"><span class="avatar av-rose">TR</span><span><span class="person-name">Tomás Rivera</span><span class="sub">tomas.rivera@calderpike.com</span></span></a></td>
+                <td>E-10046</td>
+                <td>Customer support<span class="sub">Support lead</span></td>
+                <td>Manager</td>
+                <td><span class="status">Deactivated</span></td>
+                <td class="muted">Nov 28</td>
+                <td class="col-end"><a class="row-link" href="employee-edit.html">Edit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <p>Showing <span class="num">1–10</span> of <span class="num">1,284</span></p>
+          <nav class="pages" aria-label="Pages">
+            <span class="disabled">Previous</span>
+            <a href="employees.html" aria-current="page">1</a>
+            <a href="employees.html">2</a>
+            <a href="employees.html">3</a>
+            <span class="gap">…</span>
+            <a href="employees.html">129</a>
+            <a href="employees.html">Next</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

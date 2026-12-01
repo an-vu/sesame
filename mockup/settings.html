@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings – Sesame</title>
+  <link rel="stylesheet" href="css/sesame.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(25 12 12)" d="M12 2c3.5 3.5 6 8 6 12a6 6 0 0 1-12 0c0-4 2.5-8.5 6-12Z"/></svg></span>
+        Sesame
+      </a>
+      <div class="org">
+        <span class="org-logo">CP</span>
+        <span><span class="org-name">Calder &amp; Pike</span><span class="org-meta">1,284 employees</span></span>
+      </div>
+      <nav class="nav" aria-label="Main">
+        <a href="dashboard.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          Overview
+        </a>
+        <a href="employees.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14.3a6.5 6.5 0 0 1 3 5.7"/></svg>
+          Employees
+        </a>
+        <a href="settings.html" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="me" href="settings.html">
+          <span class="avatar">JR</span>
+          <span class="me-text"><span class="me-name">Jordan Reyes</span><span class="me-role">HR administrator</span></span>
+        </a>
+        <nav class="nav" aria-label="Account">
+          <a href="logout.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3.5"/><path d="M15.5 16.5 20 12l-4.5-4.5"/><path d="M20 12H9"/></svg>
+            Sign out
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-sub">Your own account. Changes here only affect you.</p>
+        </div>
+      </div>
+
+      <nav class="tabs tabs-page" aria-label="Settings sections">
+        <a href="settings.html">Profile</a>
+        <a href="settings.html" aria-current="page">Password and security</a>
+        <a href="settings.html">Notifications</a>
+      </nav>
+
+      <div class="settings">
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Change password</h2>
+          </div>
+          <div class="panel-body">
+            <form class="stack settings-form" action="settings.html">
+              <div class="field">
+                <label class="label" for="current">Current password</label>
+                <input class="input" id="current" name="current" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label class="label" for="new">New password</label>
+                <input class="input" id="new" name="new" type="password" autocomplete="new-password" aria-describedby="new-hint" required>
+                <p class="hint" id="new-hint">At least 12 characters, including a number. It can't match your last 5 passwords.</p>
+              </div>
+              <div class="field">
+                <label class="label" for="confirm">Confirm new password</label>
+                <input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+              </div>
+              <button class="btn btn-primary" type="submit">Update password</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Two-step verification</h2>
+            <span class="status status-active">On</span>
+          </div>
+          <div class="row">
+            <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span>
+            <div class="row-text">
+              <p><strong>Authenticator app</strong></p>
+              <p class="list-meta">You'll enter a code from the app when you sign in on a new device.</p>
+            </div>
+            <button class="btn btn-sm" type="button">Manage</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">Signed-in devices</h2>
+            <button class="btn btn-sm btn-danger" type="button">Sign out other devices</button>
+          </div>
+          <div class="row">
+            <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span>
+            <div class="row-text">
+              <p><strong>MacBook Pro, Safari</strong></p>
+              <p class="list-meta">Chicago, IL</p>
+            </div>
+            <span class="chip">This device</span>
+          </div>
+          <div class="row">
+            <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg></span>
+            <div class="row-text">
+              <p><strong>Windows PC, Microsoft Edge</strong></p>
+              <p class="list-meta">Chicago, IL. Last active 2 days ago.</p>
+            </div>
+            <button class="btn btn-sm" type="button">Sign out</button>
+          </div>
+          <div class="row">
+            <span class="row-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg></span>
+            <div class="row-text">
+              <p><strong>iPhone, Safari</strong></p>
+              <p class="list-meta">Milwaukee, WI. Last active November 22.</p>
+            </div>
+            <button class="btn btn-sm" type="button">Sign out</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

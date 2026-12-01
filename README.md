@@ -1,4 +1,4 @@
-# An Vu's User Management App 2025
+# Sesame
 
 A basic Java EE web application for user registration, login, password management, and session-based access control.
 

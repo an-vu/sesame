@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in – Sesame</title>
+  <link rel="stylesheet" href="css/sesame.css">
+</head>
+<body>
+  <div class="auth">
+    <main class="auth-main">
+      <div class="auth-head">
+        <span class="brand-mark brand-mark-lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path transform="rotate(25 12 12)" d="M12 2c3.5 3.5 6 8 6 12a6 6 0 0 1-12 0c0-4 2.5-8.5 6-12Z"/></svg></span>
+        <h1 class="auth-title">Sign in to Sesame</h1>
+        <p class="auth-sub">Use your Calder &amp; Pike work account.</p>
+      </div>
+
+      <div class="auth-panel">
+        <form class="stack" action="dashboard.html">
+          <div class="field">
+            <label class="label" for="username">Username or work email</label>
+            <input class="input" id="username" name="username" type="text" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label class="label" for="password">Password</label>
+              <a href="forgot-password.html">Forgot password?</a>
+            </div>
+            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <label class="check"><input type="checkbox" name="remember"> Keep me signed in on this computer</label>
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+
+        <div class="divider">or</div>
+
+        <a class="btn btn-block" href="dashboard.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6l-7-3Z"/></svg>
+          Sign in with single sign-on
+        </a>
+      </div>
+
+      <p class="auth-alt">Have an invite? <a href="register.html">Set up your account</a></p>
+    </main>
+    <footer class="auth-foot">© 2026 Sesame</footer>
+  </div>
+</body>
+</html>
