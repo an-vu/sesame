@@ -6,29 +6,12 @@
   <title>Overview – Sesame</title>
   <link rel="stylesheet" href="css/sesame.css">
   <script src="js/demo-auth.js"></script>
-  <script src="js/receipt.js"></script>
+  <script src="js/paper.js"></script>
 </head>
 <body class="desk desk-full">
   <div class="sheet-wrap">
   <main class="sheet">
-    <header class="sheet-head">
-      <div class="sheet-brand">
-        <vhuman-logo></vhuman-logo>
-        <div>
-          <p class="sheet-company as-is">vHUMAN</p>
-          <p class="as-is">eve@vhumanstudios.com</p>
-        </div>
-      </div>
-      <nav class="sheet-nav" aria-label="Main">
-        <a href="dashboard.html" aria-current="page">Overview</a>
-        <a href="employees.html">People</a>
-        <a href="settings.html">Settings</a>
-      </nav>
-      <div class="sheet-meta">
-        <p>December 1, 2026 &nbsp;09:41 AM</p>
-        <p>Signed in as <b class="as-is">ari</b> · <a href="logout.html">Sign out</a></p>
-      </div>
-    </header>
+    <sheet-header></sheet-header>
 
     <div class="sheet-scroll">
       <div class="sheet-title">
@@ -81,7 +64,7 @@
             </li>
             <li>
               <div>
-                <p><b>Lucas Moreau's</b> invite expires tomorrow</p>
+                <p><b>Kevin Tran's</b> invite expires tomorrow</p>
                 <p class="sheet-note"><span class="sheet-tag tag-amber">Invite expiring</span> Operations, invited November 25</p>
               </div>
               <div class="sheet-actions">
@@ -91,7 +74,7 @@
             <li>
               <div>
                 <p><b>3 accounts</b> locked after repeated failed sign-ins</p>
-                <p class="sheet-note"><span class="sheet-tag tag-red">Locked</span> Omar Haddad and 2 others, in the last 2 hours</p>
+                <p class="sheet-note"><span class="sheet-tag tag-red">Locked</span> Ryan Cho and 2 others, in the last 2 hours</p>
               </div>
               <div class="sheet-actions">
                 <a class="sheet-btn sheet-btn-sm" href="employees.html">Review</a>
@@ -99,7 +82,7 @@
             </li>
             <li>
               <div>
-                <p><b>Sofia Lindqvist</b> returns from leave Dec 7</p>
+                <p><b>Emily Carter</b> returns from leave Dec 7</p>
                 <p class="sheet-note"><span class="sheet-tag tag-green">Returning</span> Design, access turns back on that morning</p>
               </div>
               <div class="sheet-actions">
@@ -134,21 +117,17 @@
             <tr><th>Type</th><th>Event</th><th>Employee</th><th>By</th><th class="sheet-end">When</th></tr>
           </thead>
           <tbody>
-            <tr><td><span class="sheet-tag tag-blue">Role</span></td><td>Role changed to Manager</td><td class="sheet-name"><a href="employee.html">Priya Raman</a></td><td>Jordan Reyes</td><td class="sheet-end">Today, 10:42 AM</td></tr>
-            <tr><td><span class="sheet-tag tag-red">Locked</span></td><td>Account locked after 5 failed sign-ins</td><td class="sheet-name">Omar Haddad</td><td>System</td><td class="sheet-end">Today, 10:02 AM</td></tr>
+            <tr><td><span class="sheet-tag tag-blue">Role</span></td><td>Role changed to Manager</td><td class="sheet-name"><a href="employee.html">Jessica Nguyen</a></td><td>Jordan Miller</td><td class="sheet-end">Today, 10:42 AM</td></tr>
+            <tr><td><span class="sheet-tag tag-red">Locked</span></td><td>Account locked after 5 failed sign-ins</td><td class="sheet-name">Ryan Cho</td><td>System</td><td class="sheet-end">Today, 10:02 AM</td></tr>
             <tr><td><span class="sheet-tag tag-green">2FA on</span></td><td>Two-step verification turned on</td><td class="sheet-name">Grace Kim</td><td>Grace Kim</td><td class="sheet-end">Yesterday, 4:30 PM</td></tr>
-            <tr><td><span class="sheet-tag tag-gray">Deactivated</span></td><td>Account deactivated, all sessions ended</td><td class="sheet-name">Tomás Rivera</td><td>Jordan Reyes</td><td class="sheet-end">Nov 28, 5:05 PM</td></tr>
-            <tr><td><span class="sheet-tag tag-violet">Invited</span></td><td>Invited to Operations</td><td class="sheet-name">Lucas Moreau</td><td>Hannah Whitaker</td><td class="sheet-end">Nov 25, 3:15 PM</td></tr>
+            <tr><td><span class="sheet-tag tag-gray">Deactivated</span></td><td>Account deactivated, all sessions ended</td><td class="sheet-name">Brian Watanabe</td><td>Jordan Miller</td><td class="sheet-end">Nov 28, 5:05 PM</td></tr>
+            <tr><td><span class="sheet-tag tag-violet">Invited</span></td><td>Invited to Operations</td><td class="sheet-name">Kevin Tran</td><td>Hannah Whitaker</td><td class="sheet-end">Nov 25, 3:15 PM</td></tr>
           </tbody>
         </table>
       </section>
-
-      <footer class="sheet-foot">
-        <span>Sesame 2.4.0 · <a href="mailto:support@vhumanstudios.com">Support</a></span>
-        <span>*** End of report ***</span>
-        <span>Page 1 of 1</span>
-      </footer>
     </div>
+
+    <sheet-footer></sheet-footer>
   </main>
   </div>
 </body>

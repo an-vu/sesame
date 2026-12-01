@@ -1,9 +1,15 @@
 /*
- * The header and footer every receipt page shares: sign in, create account,
- * forgot password and signed out. Change them here and every receipt follows.
+ * Shared parts of the paper pages. Change them here and every page follows.
+ *
+ * Receipts (sign in, create account, forgot password, signed out):
  * The pages just hold <receipt-header></receipt-header> and <receipt-footer></receipt-footer>.
  * The footer is the nav bar, the barcode and the version line.
- * <vhuman-logo></vhuman-logo> is the V on its own, for other paper pages like the dashboard.
+ *
+ * Report sheets (the app pages):
+ * <sheet-header></sheet-header> is the report header: brand, page links and who's signed in.
+ * <sheet-footer page="1 of 129"></sheet-footer> is the bottom line: version, print time, page.
+ *
+ * <vhuman-logo></vhuman-logo> is the V on its own.
  *
  * Load this in <head>, before the page body, so both are in place on first paint.
  */
@@ -44,10 +50,49 @@
 
   function define(name, html) {
     customElements.define(name, class extends HTMLElement {
-      connectedCallback() { if (!this.firstChild) this.innerHTML = typeof html === 'function' ? html() : html; }
+      connectedCallback() { if (!this.firstChild) this.innerHTML = typeof html === 'function' ? html(this) : html; }
     });
   }
   define('receipt-header', HEADER);
   define('vhuman-logo', LOGO); // just the V, for pages that lay out their own header
+
+  // Report sheets. Each app page belongs to one of these sections, which the nav underlines.
+  var SECTIONS = [
+    ['dashboard.html', 'Overview', ['dashboard.html']],
+    ['employees.html', 'People', ['employees.html', 'employee.html', 'employee-new.html', 'employee-edit.html']],
+    ['settings.html', 'Settings', ['settings.html']]
+  ];
+
+  function sheetHeader() {
+    var here = location.pathname.split('/').pop() || 'dashboard.html';
+    var nav = SECTIONS.map(function (s) {
+      var current = s[2].indexOf(here) !== -1 ? ' aria-current="page"' : '';
+      return '<a href="' + s[0] + '"' + current + '>' + s[1] + '</a>';
+    }).join('');
+    return '<header class="sheet-head">' +
+        '<div class="sheet-brand">' + LOGO +
+          '<div><p class="sheet-company as-is">vHUMAN</p><p class="as-is">eve@vhumanstudios.com</p></div>' +
+        '</div>' +
+        '<nav class="sheet-nav" aria-label="Main">' + nav + '</nav>' +
+        '<div class="sheet-meta">' +
+          '<div>' +
+            '<p><b class="as-is">Ari Monaco</b> \u00b7 IT admin</p>' +
+            '<p><a href="logout.html">Sign out</a></p>' +
+          '</div>' +
+          '<a class="sheet-avatar" href="settings.html" aria-label="Your profile">AM</a>' +
+        '</div>' +
+      '</header>';
+  }
+
+  function sheetFooter(el) {
+    return '<footer class="sheet-foot">' +
+        '<span>Sesame 2.4.0 \u00b7 <a href="mailto:support@vhumanstudios.com">Support</a></span>' +
+        '<span>*** December 1, 2026 &nbsp;09:41 AM ***</span>' +
+        '<span>Page ' + (el.getAttribute('page') || '1 of 1') + '</span>' +
+      '</footer>';
+  }
+
+  define('sheet-header', sheetHeader);
+  define('sheet-footer', sheetFooter);
   define('receipt-footer', footer);
 })();
