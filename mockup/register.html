@@ -6,59 +6,46 @@
   <title>Set up your account – Sesame</title>
   <link rel="stylesheet" href="css/sesame.css">
   <script src="js/demo-auth.js"></script>
+  <script src="js/receipt.js"></script>
 </head>
 <body class="desk">
   <div class="receipt-wrap">
   <main class="receipt">
-    <header class="receipt-head">
-      <svg class="receipt-logo" data-sf="wand.and.sparkles" viewBox="0 -1950 2531 2444" width="1.236em" height="1.193em" aria-hidden="true"><path d="M2156 160Q2125 193 2078 194Q2030 194 1997 160L719 -1119Q686 -1153 686 -1199Q686 -1244 718 -1277Q749 -1311 797 -1311Q844 -1311 877 -1277L2155 2Q2188 35 2188 81Q2188 126 2156 160ZM2098 101Q2108 91 2108 77Q2108 63 2098 52L1182 -864L1132 -815L2048 101Q2059 111 2074 111Q2088 111 2098 101ZM1626 -1054Q1613 -1054 1605 -1061Q1597 -1068 1596 -1080Q1583 -1164 1566 -1218Q1548 -1272 1517 -1305Q1485 -1338 1431 -1356Q1377 -1374 1290 -1387Q1263 -1392 1263 -1415Q1263 -1441 1290 -1445Q1377 -1458 1430 -1477Q1483 -1495 1514 -1528Q1544 -1560 1562 -1614Q1579 -1668 1596 -1752Q1601 -1778 1626 -1778Q1649 -1778 1654 -1751Q1667 -1669 1685 -1616Q1702 -1562 1734 -1529Q1765 -1496 1820 -1477Q1874 -1458 1961 -1445Q1987 -1441 1987 -1415Q1987 -1391 1961 -1387Q1874 -1374 1821 -1356Q1767 -1337 1737 -1305Q1706 -1272 1689 -1218Q1671 -1163 1654 -1079Q1652 -1068 1644 -1061Q1636 -1054 1626 -1054ZM511 -234Q489 -234 485 -258Q474 -329 464 -371Q454 -412 434 -434Q413 -456 371 -468Q328 -480 251 -492Q227 -496 227 -518Q227 -541 251 -544Q328 -556 371 -568Q413 -580 434 -603Q454 -625 464 -667Q474 -708 485 -778Q489 -802 511 -802Q534 -802 538 -778Q549 -708 559 -667Q569 -625 590 -603Q610 -580 653 -568Q695 -556 772 -544Q796 -541 796 -518Q796 -496 772 -492Q695 -480 653 -468Q610 -456 590 -434Q569 -412 559 -371Q549 -329 538 -258Q534 -234 511 -234ZM845 48Q828 48 822 27Q810 -28 802 -54Q794 -79 770 -90Q745 -100 682 -112Q662 -116 662 -135Q662 -154 683 -158Q745 -168 770 -179Q795 -189 803 -215Q810 -240 822 -296Q828 -318 845 -318Q864 -318 868 -298Q878 -241 886 -216Q894 -190 920 -180Q945 -170 1008 -158Q1028 -154 1028 -135Q1028 -116 1008 -112Q945 -100 919 -90Q893 -79 885 -54Q877 -28 868 27Q864 48 845 48Z"/></svg>
-      <p class="receipt-title">Sesame</p>
-      <p class="as-is">vHUMAN TECH</p>
-      <p>12/01/2026 &nbsp;09:41</p>
-    </header>
+    <receipt-header></receipt-header>
 
-    <hr class="receipt-rule">
+    <div class="receipt-body">
+      <h1 class="sr-only">Create account</h1>
+      <form class="receipt-form" id="register-form" action="dashboard.html">
+        <div class="receipt-line">
+          <label for="invite">Invite code</label>
+          <input id="invite" name="invite" type="text" autocomplete="off" value="VH-2026-0941" required>
+        </div>
+        <div class="receipt-line">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="receipt-line">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required>
+        </div>
+        <div class="receipt-line">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+        </div>
+        <p class="receipt-note" id="password-hint">12+ characters, including a number</p>
+        <label class="receipt-check"><input type="checkbox" name="policy" required> I agree to the use policy</label>
+        <button class="receipt-btn receipt-btn-solid" type="submit">Create account</button>
+      </form>
 
-    <form class="receipt-form" id="register-form" action="dashboard.html">
-      <div class="receipt-heading">
-        <h1>New account</h1>
-        <p class="receipt-note">For lucas.moreau@vhumantech.com</p>
-        <p class="receipt-note">Invited by Jordan Reyes</p>
-      </div>
-      <div class="receipt-line">
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" autocomplete="name" value="Lucas Moreau" required>
-      </div>
-      <div class="receipt-line">
-        <label for="username">Username</label>
-        <input id="username" name="username" type="text" autocomplete="username" required>
-      </div>
-      <div class="receipt-pair">
-      <div class="receipt-line">
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required>
-      </div>
-      <div class="receipt-line">
-        <label for="confirm">Confirm</label>
-        <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
-      </div>
-      </div>
-      <p class="receipt-note" id="password-hint">12+ characters, including a number</p>
-      <label class="receipt-check"><input type="checkbox" name="policy" required> I agree to the use policy</label>
-      <button class="receipt-btn receipt-btn-solid" type="submit">Create account</button>
-    </form>
+      <hr class="receipt-rule">
 
-    <hr class="receipt-rule">
+      <nav class="receipt-links receipt-links-center">
+        <span>Have an account?</span>
+        <a href="index.html">Sign in</a>
+      </nav>
+    </div>
 
-    <nav class="receipt-links receipt-links-center">
-      <span>Have an account?</span>
-      <a href="index.html">Sign in</a>
-    </nav>
-
-    <hr class="receipt-rule">
-
-    <div class="barcode" aria-hidden="true"></div>
-    <p class="receipt-foot">Welcome to <span class="as-is">vHUMAN TECH</span></p>
+    <receipt-footer></receipt-footer>
   </main>
   </div>
 </body>

@@ -575,14 +575,21 @@ a.person:hover .person-name { text-decoration: underline; }
   width: min(calc(92vh * 402 / 874), 100%);
   width: min(calc(92dvh * 402 / 874), 100%);
   container-type: inline-size;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)) drop-shadow(0 14px 28px rgba(0, 0, 0, .35));
+  position: relative;
 }
+/* The shadow is a separate box behind the paper, not a filter on it: a filter gets
+   redrawn whenever anything on the receipt changes (like the blinking colon) and flickers. */
+.receipt-wrap::before {
+  content: ""; position: absolute; inset: 8px 0;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .25), 0 14px 28px rgba(0, 0, 0, .35);
+}
+.receipt { position: relative; }
 
 .receipt {
   --receipt-ink: #131a33; /* dark navy, like a blue-ink receipt printer */
   --tooth: 1.1em;
   aspect-ratio: 402 / 874;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column;
   padding: calc(var(--tooth) + 1.9em) 2em;
   background: #fff;
   color: var(--receipt-ink);
@@ -598,29 +605,42 @@ a.person:hover .person-name { text-decoration: underline; }
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
 }
 
+/* every receipt: the same header at the top and footer at the bottom; the page's own content fills the middle */
 .receipt-head { text-align: center; }
+.receipt-body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.5em; }
+receipt-header, receipt-footer { display: block; } /* shared parts, filled in by js/receipt.js */
+receipt-footer .receipt-rule { margin-bottom: 1em; }
 .receipt .as-is { text-transform: none; }
-.receipt-logo { font-size: 2.6em; margin: 0 auto 0.25em; fill: var(--receipt-ink); }
+.receipt-date { margin-top: 0.6em; }
+.receipt-logo { font-size: 2.2em; margin: 0 auto 0.3em; fill: var(--receipt-ink); } /* the vHuman V, from vhumanstudios.com */
 /* letter-spacing also adds a gap after the last letter; text-indent balances it so centered text is centered */
 .receipt-title { font-size: 1.7em; font-weight: 700; letter-spacing: 0.3em; text-indent: 0.3em; margin-bottom: 0.3em; }
 
 .receipt-rule { width: 100%; margin: 0.6em 0; border: 0; border-top: 1px solid var(--receipt-ink); } /* thinner than the field lines */
 
-.receipt-form { display: grid; gap: 1.1em; }
+.receipt-form { display: grid; gap: 0.85em; }
 
-/* a field: label on top at the left, value below on the right, over a signature line */
+/* a field: label on top at the left, value below on the right; a signature line appears while typing */
 .receipt-line { display: grid; gap: 0.2em; }
 .receipt-line input {
   width: 100%; min-width: 0;
   padding: 0.15em 0;
-  border: 0; border-bottom: 1.5px solid var(--receipt-ink); border-radius: 0;
+  border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; /* the line only shows while typing */
   background: none; color: var(--receipt-ink);
   font: inherit; text-align: right; letter-spacing: 0.04em;
 }
-.receipt-line input:focus { outline: none; box-shadow: 0 1.5px 0 var(--receipt-ink); } /* thicker line while typing */
-.receipt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+.receipt-line input:focus { outline: none; border-bottom-color: var(--receipt-ink); }
+/* typed values print bold, even when the browser autofills */
+.receipt, .receipt input, .receipt button { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.receipt-line input { font-weight: 700; }
+.receipt-line input::placeholder { font-weight: 400; }
+.receipt-line input:-webkit-autofill {
+  -webkit-text-fill-color: var(--receipt-ink);
+  box-shadow: 0 0 0 100px #fff inset; /* hides the autofill background tint */
+  font: inherit; font-weight: 700;
+}
 
-.receipt-check { display: flex; align-items: flex-start; gap: 0.75em; cursor: pointer; }
+.receipt-check { display: flex; align-items: flex-start; justify-content: center; gap: 0.75em; cursor: pointer; }
 .receipt-check input { width: 1.15em; height: 1.15em; margin: 0.17em 0 0; flex: none; accent-color: var(--receipt-ink); }
 
 .receipt-btn {
@@ -659,12 +679,12 @@ a.person:hover .person-name { text-decoration: underline; }
 .receipt-links-center { justify-content: center; }
 
 .barcode {
-  height: 3.6em; width: 78%; margin: 0 auto;
+  height: 2.4em; width: 100%;
   background: repeating-linear-gradient(90deg,
     var(--receipt-ink) 0 2px, #fff 2px 4px, var(--receipt-ink) 4px 5px, #fff 5px 8px, var(--receipt-ink) 8px 11px, #fff 11px 12px,
     var(--receipt-ink) 12px 13px, #fff 13px 16px, var(--receipt-ink) 16px 18px, #fff 18px 19px, var(--receipt-ink) 19px 20px, #fff 20px 23px);
 }
-.receipt-foot { text-align: center; font-size: 0.92em; letter-spacing: 0.12em; text-indent: 0.12em; }
+.receipt-foot { margin-top: 0.5em; text-align: center; font-size: 0.92em; letter-spacing: 0.12em; text-indent: 0.12em; }
 .receipt-foot a { color: inherit; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
