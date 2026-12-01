@@ -556,15 +556,15 @@ a.person:hover .person-name { text-decoration: underline; }
 
 /* ---------- Receipt (sign-in) ---------- */
 
-/* dark green felt, like a card table: grain on top, a soft light in the middle */
+/* dark slate-navy felt: grain on top, a soft light in the middle */
 .desk {
   min-height: 100vh;
   display: grid; place-items: center;
   padding: 4vh 20px; padding: 4dvh 20px;
-  background-color: #0c3523;
+  background-color: #1a2130;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 80% 70% at 50% 42%, #185638 0%, #0e3a27 50%, #051c12 100%);
+    radial-gradient(ellipse 80% 70% at 50% 42%, #2e3a50 0%, #1c2433 50%, #0d1119 100%);
   background-blend-mode: soft-light, normal;
 }
 
@@ -696,7 +696,7 @@ receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between th
 /* Continuous-form paper, like an old dot-matrix report: a strip of tractor-feed holes
    down each edge with a perforation beside it. The sheet is a window that fills the
    screen (a little felt showing around it); the header stays put and the report scrolls
-   inside. Greenbar green is an accent: alternate rows print on pale green.
+   inside. Alternate rows print on a pale blue-grey band.
    Same navy ink and typewriter type as the receipts. */
 .desk-full { height: 100vh; height: 100dvh; padding: 20px; place-items: stretch; overflow: hidden; }
 .sheet-wrap {
@@ -719,7 +719,7 @@ receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between th
   height: 100%;
   display: flex; flex-direction: column;
   padding: 2.2em var(--strip) 0;
-  --greenbar: #e6f1e3;
+  --band: #e6eaf1; /* pale blue-grey rows, like the bands on continuous-form paper */
   background: #fff;
   color: var(--receipt-ink);
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -821,10 +821,10 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
   padding: 0.8em 0.9em;
 }
 
-/* greenbar accent: every other row prints on pale green */
+/* banded rows: every other row prints on pale blue-grey */
 .sheet-list li:nth-child(even),
 .sheet-bars li:nth-child(even),
-.sheet-table tbody tr:nth-child(even) td { background: var(--greenbar); }
+.sheet-table tbody tr:nth-child(even) td { background: var(--band); }
 
 /* colored ink stamps for status: red is a problem, amber is running out, blue is a role or
    access change, violet is an invite, green is good news, gray is closed out */
@@ -962,11 +962,11 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
 .sheet-badge-grid dd { font-weight: 700; }
 .sheet .sheet-badge .barcode { width: auto; height: 2.6em; margin: 1em 1.4em 1.4em; }
 
-/* details printed as a ledger: label left, value right, greenbar on every other row */
+/* details printed as a ledger: label left, value right, a band on every other row */
 .sheet-details { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--receipt-ink); border-bottom: 1px solid var(--receipt-ink); }
 .sheet-details > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2em; padding: 0.6em 0.9em; }
 .sheet-details > div:nth-child(odd) { border-right: 1px solid rgba(19, 26, 51, .2); }
-.sheet-details > div:nth-child(4n+3), .sheet-details > div:nth-child(4n+4) { background: var(--greenbar); }
+.sheet-details > div:nth-child(4n+3), .sheet-details > div:nth-child(4n+4) { background: var(--band); }
 .sheet-details dt { flex: none; }
 .sheet-details dd { text-align: right; font-weight: 700; }
 .sheet-details dd .sheet-sub { font-weight: 400; }
@@ -1000,7 +1000,7 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
 .sheet-choice { display: flex; align-items: flex-start; gap: 0.9em; padding: 0.75em 0.9em; border: 1px solid var(--receipt-ink); cursor: pointer; }
 .sheet-choice input { margin-top: 0.2em; }
 .sheet-choice:hover { background: #eef0f6; }
-.sheet-choice:has(input:checked) { background: var(--greenbar); box-shadow: inset 0 0 0 1px var(--receipt-ink); }
+.sheet-choice:has(input:checked) { background: var(--band); box-shadow: inset 0 0 0 1px var(--receipt-ink); }
 .sheet-form-foot { display: flex; justify-content: flex-end; gap: 0.7em; padding-top: 1.4em; border-top: 1.5px solid var(--receipt-ink); }
 
 /* share menu: a small printed card under the button */
