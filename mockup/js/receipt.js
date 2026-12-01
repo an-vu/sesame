@@ -3,6 +3,7 @@
  * forgot password and signed out. Change them here and every receipt follows.
  * The pages just hold <receipt-header></receipt-header> and <receipt-footer></receipt-footer>.
  * The footer is the nav bar, the barcode and the version line.
+ * <vhuman-logo></vhuman-logo> is the V on its own, for other paper pages like the dashboard.
  *
  * Load this in <head>, before the page body, so both are in place on first paint.
  */
@@ -47,5 +48,6 @@
     });
   }
   define('receipt-header', HEADER);
+  define('vhuman-logo', LOGO); // just the V, for pages that lay out their own header
   define('receipt-footer', footer);
 })();

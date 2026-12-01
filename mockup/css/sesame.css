@@ -691,6 +691,179 @@ receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between th
 .receipt-foot { margin-top: 0.5em; text-align: center; font-size: 0.92em; letter-spacing: 0.12em; text-indent: 0.12em; }
 .receipt-foot a { color: inherit; text-underline-offset: 3px; }
 
+/* ---------- Printout (dashboard) ---------- */
+
+/* Continuous-form paper, like an old dot-matrix report: a strip of tractor-feed holes
+   down each edge with a perforation beside it. The sheet is a window that fills the
+   screen (a little felt showing around it); the header stays put and the report scrolls
+   inside. Greenbar green is an accent: alternate rows print on pale green.
+   Same navy ink and typewriter type as the receipts. */
+.desk-full { height: 100vh; height: 100dvh; padding: 20px; place-items: stretch; overflow: hidden; }
+.sheet-wrap {
+  width: 100%;
+  height: calc(100vh - 40px); height: calc(100dvh - 40px);
+  container-type: inline-size;
+  position: relative;
+}
+.sheet-wrap::before { /* shadow behind the paper, as on the receipts */
+  content: ""; position: absolute; inset: 0;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, .25), 0 14px 28px rgba(0, 0, 0, .35);
+}
+
+.sheet {
+  --receipt-ink: #131a33;
+  --strip: 3.4em;  /* tractor-feed strip */
+  --hole: 0.42em;  /* hole radius */
+  --pitch: 2.6em;  /* hole spacing */
+  position: relative;
+  height: 100%;
+  display: flex; flex-direction: column;
+  padding: 2.2em var(--strip) 0;
+  --greenbar: #e6f1e3;
+  background: #fff;
+  color: var(--receipt-ink);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(11px, 1.05cqw, 15px); line-height: 1.5; letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  /* punch the holes: each strip is a column of transparent circles; the print area is solid */
+  -webkit-mask:
+    radial-gradient(circle, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) left top / var(--strip) var(--pitch) repeat-y,
+    radial-gradient(circle, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) right top / var(--strip) var(--pitch) repeat-y,
+    linear-gradient(#000, #000) center / calc(100% - 2 * var(--strip)) 100% no-repeat;
+          mask:
+    radial-gradient(circle, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) left top / var(--strip) var(--pitch) repeat-y,
+    radial-gradient(circle, #0000 var(--hole), #000 calc(var(--hole) + 0.5px)) right top / var(--strip) var(--pitch) repeat-y,
+    linear-gradient(#000, #000) center / calc(100% - 2 * var(--strip)) 100% no-repeat;
+}
+.sheet::before, .sheet::after { /* perforations where the strips tear off */
+  content: ""; position: absolute; top: 0; bottom: 0;
+  border-left: 1px dashed rgba(19, 26, 51, .35);
+}
+.sheet::before { left: var(--strip); }
+.sheet::after { right: var(--strip); }
+.sheet .as-is { text-transform: none; }
+:where(.sheet) a { color: inherit; text-underline-offset: 3px; } /* :where keeps this from beating button colors */
+
+/* report header: brand, page links, date and who's signed in */
+.sheet-head {
+  flex: none; margin: 0 2.4em;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2em;
+  padding-bottom: 1em; border-bottom: 1.5px solid var(--receipt-ink);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+/* everything under the header scrolls inside the paper */
+.sheet-scroll {
+  flex: 1; min-height: 0; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2.2em;
+  padding: 2.2em 2.4em 1.6em;
+}
+.sheet-brand { display: flex; align-items: center; gap: 0.9em; }
+.sheet-brand .receipt-logo { font-size: 2.4em; margin: 0; fill: var(--receipt-ink); }
+.sheet-company { font-size: 1.35em; font-weight: 700; letter-spacing: 0.25em; }
+.sheet-nav { display: flex; gap: 2.2em; }
+.sheet-nav a { text-decoration: none; padding-bottom: 0.2em; border-bottom: 2px solid transparent; }
+.sheet-nav a:hover { border-bottom-color: currentColor; }
+.sheet-nav a[aria-current="page"] { font-weight: 700; border-bottom-color: currentColor; }
+.sheet-meta { text-align: right; }
+
+.sheet-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
+.sheet-title h1 { font-size: 2em; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.sheet-actions { display: flex; gap: 0.7em; flex: none; }
+
+.sheet-btn {
+  display: inline-grid; place-items: center;
+  height: 2.8em; padding: 0 1.3em;
+  border: 1.5px solid var(--receipt-ink); border-radius: 0;
+  background: #fff; color: var(--receipt-ink);
+  font: inherit; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.sheet-btn:hover { background: #eef0f6; }
+.sheet-btn-solid { background: var(--receipt-ink); color: #fff; }
+.sheet-btn-solid:hover { background: #26315a; }
+.sheet-btn-sm { height: 2.2em; padding: 0 0.9em; font-size: 0.85em; letter-spacing: 0.1em; }
+.sheet-btn:focus-visible, .sheet a:focus-visible { outline: 2px solid var(--receipt-ink); outline-offset: 3px; }
+
+/* the key numbers, ruled like a ledger */
+.sheet-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1.5px solid var(--receipt-ink); border-bottom: 1.5px solid var(--receipt-ink);
+}
+.sheet-stats > div { padding: 1em 1.4em 1.1em; }
+.sheet-stats > div:first-child { padding-left: 0; }
+.sheet-stats > div + div { border-left: 1px solid var(--receipt-ink); }
+.sheet-label { text-transform: uppercase; letter-spacing: 0.08em; }
+.sheet-figure { margin: 0.15em 0; font-size: 2.6em; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sheet-note { font-size: 0.9em; color: rgba(19, 26, 51, .75); } /* faded with color, not opacity, so stamps inside keep their ink */
+
+.sheet-columns { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 3em; }
+.sheet-h2 { margin-bottom: 0.8em; font-size: 1em; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+.sheet-h2-row { display: flex; align-items: baseline; justify-content: space-between; }
+.sheet-h2-row a { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9em; }
+
+.sheet-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--receipt-ink); border-bottom: 1px solid var(--receipt-ink); }
+.sheet-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5em;
+  padding: 0.8em 0.9em;
+}
+
+/* greenbar accent: every other row prints on pale green */
+.sheet-list li:nth-child(even),
+.sheet-bars li:nth-child(even),
+.sheet-table tbody tr:nth-child(even) td { background: var(--greenbar); }
+
+/* colored ink stamps for status: red is a problem, amber is running out, blue is a role or
+   access change, violet is an invite, green is good news, gray is closed out */
+.sheet-tag {
+  --tag: var(--receipt-ink);
+  display: inline-block; flex: none;
+  padding: 0 0.4em; margin-right: 0.4em; vertical-align: 0.1em;
+  border: 1px solid var(--tag); background: #fff; color: var(--tag);
+  font-size: 0.68em; font-weight: 700; letter-spacing: 0.08em; line-height: 1.6;
+  text-transform: uppercase; white-space: nowrap;
+}
+.tag-red    { --tag: #b3261e; }
+.tag-amber  { --tag: #9a5800; }
+.tag-blue   { --tag: #1f5fa8; }
+.tag-violet { --tag: #5a45a0; }
+.tag-green  { --tag: #1d7048; }
+.tag-gray   { --tag: #5e6770; }
+.ink-green { color: #1d7048; }
+/* attention dots: red needs action, yellow is a softer heads-up */
+.sheet-dot { display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.6em; border-radius: 50%; background: var(--dot); vertical-align: 0.08em; }
+.dot-red    { --dot: #c8281e; }
+.dot-yellow { --dot: #e2a600; }
+.sheet-list li > div:first-of-type { flex: 1; min-width: 0; }
+
+/* bar chart printed in dots, like a dot-matrix printer */
+.sheet-bars { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--receipt-ink); border-bottom: 1px solid var(--receipt-ink); }
+.sheet-bars li { display: grid; grid-template-columns: 8.5em 1fr 4.2em; align-items: center; gap: 1em; padding: 0.45em 0.9em; }
+.sheet-bars-note { margin-top: 0.9em; }
+.sheet-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-bar { height: 1em; }
+.sheet-bar span {
+  display: block; height: 100%;
+  background: radial-gradient(circle, var(--receipt-ink) 0.13em, transparent 0.15em) 0 0 / 0.34em 0.34em;
+}
+
+.sheet-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sheet-table th {
+  padding: 0.5em 0.8em; text-align: left;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  border-top: 1px solid var(--receipt-ink); border-bottom: 1px solid var(--receipt-ink);
+}
+.sheet-table td { padding: 0.55em 0.8em; }
+.sheet-name { font-weight: 700; }
+.sheet-table th:first-child, .sheet-table td:first-child { padding-left: 0.9em; }
+.sheet-table .sheet-end { text-align: right; padding-right: 0.9em; }
+
+.sheet-foot {
+  margin-top: auto;
+  display: flex; justify-content: space-between;
+  padding-top: 0.8em; border-top: 1px solid var(--receipt-ink);
+  font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.12em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
