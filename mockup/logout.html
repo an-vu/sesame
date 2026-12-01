@@ -14,13 +14,19 @@
     <receipt-header></receipt-header>
 
     <div class="receipt-body">
-      <section class="receipt-signedout">
-        <h1 class="receipt-stamp">Signed out</h1>
-        <p class="receipt-note">Session ended 09:41 AM</p>
-        <p class="receipt-note">On a shared computer? Close this browser window too</p>
-      </section>
-
-      <a class="receipt-btn receipt-btn-solid" href="index.html">Sign in again</a>
+      <h1 class="sr-only">Signed out</h1>
+      <div class="receipt-form">
+        <div class="receipt-line">
+          <span>User</span>
+          <span class="receipt-value">ari</span>
+        </div>
+        <div class="receipt-line">
+          <span>Session ended</span>
+          <span class="receipt-value">09:41 AM</span>
+        </div>
+        <a class="receipt-btn receipt-btn-solid" href="index.html">Sign in again</a>
+        <p class="receipt-note">On a shared computer? Close this window too</p>
+      </div>
     </div>
 
     <receipt-footer></receipt-footer>

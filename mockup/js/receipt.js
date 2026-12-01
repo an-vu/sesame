@@ -2,6 +2,7 @@
  * The header and footer every receipt page shares: sign in, create account,
  * forgot password and signed out. Change them here and every receipt follows.
  * The pages just hold <receipt-header></receipt-header> and <receipt-footer></receipt-footer>.
+ * The footer is the nav bar, the barcode and the version line.
  *
  * Load this in <head>, before the page body, so both are in place on first paint.
  */
@@ -20,16 +21,31 @@
     '</header>' +
     '<hr class="receipt-rule">';
 
-  var FOOTER =
-    '<hr class="receipt-rule">' +
-    '<div class="barcode" aria-hidden="true"></div>' +
-    '<p class="receipt-foot">Sesame 2.4.0 \u00b7 <a href="mailto:support@vhumanstudios.com">Support</a></p>';
+  // What the nav bar says on each page: two links sit left and right, one is centered.
+  // It always sits in the same spot, just above the barcode.
+  var SIGN_IN_NAV = ['<a href="forgot-password.html">Forgot password?</a>', '<a href="register.html">Set up account</a>'];
+  var NAV = {
+    'index.html': SIGN_IN_NAV,
+    'register.html': ['<span>Have an account? <a href="index.html">Sign in</a></span>'],
+    'forgot-password.html': ['<span>Remembered it? <a href="index.html">Back to sign in</a></span>'],
+    'logout.html': SIGN_IN_NAV
+  };
+
+  function footer() {
+    var here = location.pathname.split('/').pop() || 'index.html';
+    var links = (NAV[here] || SIGN_IN_NAV).join('');
+    return '<hr class="receipt-rule">' +
+      '<nav class="receipt-links" aria-label="Account">' + links + '</nav>' +
+      '<hr class="receipt-rule">' +
+      '<div class="barcode" aria-hidden="true"></div>' +
+      '<p class="receipt-foot">Sesame 2.4.0 \u00b7 <a href="mailto:support@vhumanstudios.com">Support</a></p>';
+  }
 
   function define(name, html) {
     customElements.define(name, class extends HTMLElement {
-      connectedCallback() { if (!this.firstChild) this.innerHTML = html; }
+      connectedCallback() { if (!this.firstChild) this.innerHTML = typeof html === 'function' ? html() : html; }
     });
   }
   define('receipt-header', HEADER);
-  define('receipt-footer', FOOTER);
+  define('receipt-footer', footer);
 })();

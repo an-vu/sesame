@@ -15,34 +15,27 @@
 
     <div class="receipt-body">
       <h1 class="sr-only">Create account</h1>
-      <form class="receipt-form" id="register-form" action="dashboard.html">
+      <form class="receipt-form receipt-form-compact" id="register-form" action="dashboard.html">
         <div class="receipt-line">
           <label for="invite">Invite code</label>
           <input id="invite" name="invite" type="text" autocomplete="off" value="VH-2026-0941" required>
         </div>
         <div class="receipt-line">
           <label for="username">Username</label>
-          <input id="username" name="username" type="text" autocomplete="username" required>
+          <input id="username" name="username" type="text" autocomplete="username" value="ari" required>
         </div>
         <div class="receipt-line">
           <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required>
+          <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" value="opensesame26" required>
         </div>
         <div class="receipt-line">
           <label for="confirm">Confirm password</label>
-          <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" value="opensesame26" required>
         </div>
         <p class="receipt-note" id="password-hint">12+ characters, including a number</p>
-        <label class="receipt-check"><input type="checkbox" name="policy" required> I agree to the use policy</label>
+        <label class="receipt-check"><input type="checkbox" name="policy" checked required> I agree to the use policy</label>
         <button class="receipt-btn receipt-btn-solid" type="submit">Create account</button>
       </form>
-
-      <hr class="receipt-rule">
-
-      <nav class="receipt-links receipt-links-center">
-        <span>Have an account?</span>
-        <a href="index.html">Sign in</a>
-      </nav>
     </div>
 
     <receipt-footer></receipt-footer>

@@ -5,11 +5,11 @@
  * "signed in" is only a flag in browser storage. It exists so clicking through
  * the mockup feels like using the app.
  *
- * Demo account: ari (or ari@vhumanstudios.com) / sesame, filled in on the sign-in page
+ * Demo account: ari (or ari@vhumanstudios.com) / opensesame26, filled in on the sign-in page
  */
 (function () {
   var USERNAMES = ['ari', 'ari@vhumanstudios.com']; // username or work email
-  var PASSWORD = 'sesame';
+  var PASSWORD = 'opensesame26'; // 12 characters with a number, like the create-account rule
   var KEY = 'sesame-demo-signed-in';
   var PUBLIC_PAGES = ['index.html', 'register.html', 'forgot-password.html', 'logout.html'];
 

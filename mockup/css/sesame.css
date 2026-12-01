@@ -609,7 +609,8 @@ a.person:hover .person-name { text-decoration: underline; }
 .receipt-head { text-align: center; }
 .receipt-body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 0.5em; }
 receipt-header, receipt-footer { display: block; } /* shared parts, filled in by js/receipt.js */
-receipt-footer .receipt-rule { margin-bottom: 1em; }
+receipt-footer .receipt-rule:last-of-type { margin-bottom: 1em; }
+receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between the nav bar and its lines */
 .receipt .as-is { text-transform: none; }
 .receipt-date { margin-top: 0.6em; }
 .receipt-logo { font-size: 2.2em; margin: 0 auto 0.3em; fill: var(--receipt-ink); } /* the vHuman V, from vhumanstudios.com */
@@ -619,6 +620,7 @@ receipt-footer .receipt-rule { margin-bottom: 1em; }
 .receipt-rule { width: 100%; margin: 0.6em 0; border: 0; border-top: 1px solid var(--receipt-ink); } /* thinner than the field lines */
 
 .receipt-form { display: grid; gap: 0.85em; }
+.receipt-form-compact { gap: 0.6em; } /* create account has the most fields */
 
 /* a field: label on top at the left, value below on the right; a signature line appears while typing */
 .receipt-line { display: grid; gap: 0.2em; }
@@ -634,6 +636,20 @@ receipt-footer .receipt-rule { margin-bottom: 1em; }
 .receipt, .receipt input, .receipt button { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .receipt-line input { font-weight: 700; }
 .receipt-line input::placeholder { font-weight: 400; }
+/* a printed value (not a field), laid out exactly like a filled-in one */
+.receipt-value { padding: 0.15em 0; border-bottom: 1.5px solid transparent; text-align: right; font-weight: 700; text-transform: none; }
+/* passwords show * instead of dots: Receipt Mask draws the browser's dot characters
+   as asterisks (built by tools/build-mask-font.py); the field's own font covers the rest */
+@font-face {
+  font-family: "Receipt Mask";
+  src: url("../fonts/receipt-mask.woff") format("woff");
+  font-weight: 100 900; /* one drawing for every weight, so the browser doesn't fake-bold it */
+  unicode-range: U+2022, U+25CF;
+}
+.receipt-line input[type="password"],
+.receipt-line input[type="password"]:-webkit-autofill {
+  font-family: "Receipt Mask", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
 .receipt-line input:-webkit-autofill {
   -webkit-text-fill-color: var(--receipt-ink);
   box-shadow: 0 0 0 100px #fff inset; /* hides the autofill background tint */
@@ -659,24 +675,12 @@ receipt-footer .receipt-rule { margin-bottom: 1em; }
 
 .receipt-error { text-align: center; font-weight: 700; }
 
-/* page heading under the first rule, e.g. NEW ACCOUNT */
-.receipt-heading { text-align: center; }
-.receipt-heading h1 { font-size: 1.15em; font-weight: 700; letter-spacing: 0.2em; text-indent: 0.2em; }
 .receipt-note { font-size: 0.85em; text-align: center; }
 
-/* a rubber stamp, like PAID on a receipt */
-.receipt-signedout { text-align: center; }
-.receipt-stamp {
-  width: fit-content; margin: 0 auto 1.2em;
-  padding: 0.3em 0.7em;
-  border: 4px double var(--receipt-ink);
-  font-size: 1.8em; font-weight: 800; letter-spacing: 0.15em; text-indent: 0.15em;
-  transform: rotate(-6deg);
-}
 
 .receipt-links { display: flex; justify-content: space-between; gap: 1em; font-size: 0.92em; }
 .receipt-links a { color: var(--receipt-ink); text-underline-offset: 3px; }
-.receipt-links-center { justify-content: center; }
+.receipt-links > :only-child { margin: 0 auto; } /* a single item sits in the middle */
 
 .barcode {
   height: 2.4em; width: 100%;
