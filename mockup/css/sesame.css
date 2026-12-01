@@ -67,11 +67,8 @@ button, input, select { font: inherit; color: inherit; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-.icon {
-  width: 16px; height: 16px; flex: none;
-  fill: none; stroke: currentColor; stroke-width: 1.75;
-  stroke-linecap: round; stroke-linejoin: round;
-}
+/* SF Symbols, built by tools/build-icons.swift. Size them with font-size. */
+.icon { font-size: 15px; flex: none; fill: currentColor; }
 
 .muted { color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
@@ -88,9 +85,9 @@ button, input, select { font: inherit; color: inherit; }
   display: grid; place-items: center; flex: none;
   background: var(--ink);
 }
-.brand-mark svg { width: 16px; height: 16px; fill: var(--seed); }
+.brand-mark svg { font-size: 15px; fill: var(--seed); }
 .brand-mark-lg { width: 44px; height: 44px; border-radius: 12px; }
-.brand-mark-lg svg { width: 24px; height: 24px; }
+.brand-mark-lg svg { font-size: 22px; }
 
 /* ---------- Buttons ---------- */
 
@@ -196,13 +193,16 @@ select.input {
   display: grid; place-items: center;
   border-radius: 50%; background: var(--ok-bg); color: var(--ok);
 }
-.done-icon .icon { width: 24px; height: 24px; }
+.done-icon .icon { font-size: 22px; }
 
 .divider {
   display: flex; align-items: center; gap: 12px;
   margin: 20px 0; font-size: 13px; color: var(--muted);
 }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.alert { padding: 10px 12px; border-radius: var(--r-s); font-size: 13.5px; line-height: 1.45; }
+.alert-error { background: var(--bad-bg); color: var(--bad); }
 
 /* ---------- App shell ---------- */
 
@@ -303,7 +303,7 @@ select.input {
   font-size: 12px; font-weight: 650; letter-spacing: .02em; text-decoration: none;
   background: var(--seed-soft); color: var(--seed-ink);
 }
-.avatar .icon { width: 15px; height: 15px; }
+.avatar .icon { font-size: 13px; }
 .avatar-sm { width: 28px; height: 28px; font-size: 11px; }
 .av-blue   { background: #e3ebf3; color: #2a4a6b; }
 .av-green  { background: #e2efe6; color: #2c5c41; }
@@ -448,7 +448,7 @@ a.person:hover .person-name { text-decoration: underline; }
   border-radius: 4px; background: var(--paper);
 }
 .id-badge-org { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; color: rgba(255, 255, 255, .72); }
-.id-badge-org svg { width: 14px; height: 14px; fill: var(--seed); }
+.id-badge-org svg { font-size: 13px; fill: var(--seed); }
 .id-badge .avatar { width: 76px; height: 76px; margin: 24px 0 16px; font-size: 26px; }
 .id-badge-name { font-size: 23px; line-height: 1.2; font-weight: 650; letter-spacing: -0.015em; }
 .id-badge-title { margin-top: 3px; color: rgba(255, 255, 255, .72); }
@@ -553,6 +553,99 @@ a.person:hover .person-name { text-decoration: underline; }
   .list-item { flex-wrap: wrap; }
   .search { width: 100%; }
 }
+
+/* ---------- Receipt (sign-in) ---------- */
+
+/* dark green felt, like a card table: grain on top, a soft light in the middle */
+.desk {
+  min-height: 100vh;
+  display: grid; place-items: center;
+  padding: 4vh 20px; padding: 4dvh 20px;
+  background-color: #12452f;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 80% 70% at 50% 42%, #22694a 0%, #144a32 50%, #082a1c 100%);
+  background-blend-mode: soft-light, normal;
+}
+
+/* The receipt has the iPhone 18 Pro screen's shape (402 x 874 pt) and fills
+   about 92% of the window's height. Everything inside is sized in em off the
+   receipt's width, so it scales as one piece. */
+.receipt-wrap {
+  width: min(calc(92vh * 402 / 874), 100%);
+  width: min(calc(92dvh * 402 / 874), 100%);
+  container-type: inline-size;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .25)) drop-shadow(0 14px 28px rgba(0, 0, 0, .35));
+}
+
+.receipt {
+  --tooth: 1.1em;
+  aspect-ratio: 402 / 874;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: calc(var(--tooth) + 1.9em) 2em;
+  background: #fff;
+  color: #000;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(11px, 3.9cqw, 20px); line-height: 1.5;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  /* torn zigzag edges, top and bottom */
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
+          mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x;
+}
+
+.receipt-head { text-align: center; }
+.receipt-logo { font-size: 2.6em; margin: 0 auto 0.25em; fill: #000; }
+.receipt-title { font-size: 1.7em; font-weight: 700; letter-spacing: 0.3em; margin-bottom: 0.3em; }
+
+.receipt-rule { width: 100%; margin: 0.6em 0; border: 0; border-top: 1.5px dashed #000; }
+
+.receipt-form { display: grid; gap: 1.1em; }
+
+/* a line item: label on the left, value on the right, dots between */
+.receipt-line { display: flex; align-items: baseline; gap: 0.75em; }
+.receipt-line label { flex: none; }
+.receipt-line input {
+  flex: 1; min-width: 0;
+  padding: 0.15em 0;
+  border: 0; border-bottom: 1.5px dotted #000; border-radius: 0;
+  background: none; color: #000;
+  font: inherit; text-align: right; letter-spacing: 0.04em;
+}
+.receipt-line input:focus { outline: none; border-bottom-style: solid; }
+
+.receipt-check { display: flex; align-items: center; gap: 0.75em; cursor: pointer; }
+.receipt-check input { width: 1.15em; height: 1.15em; margin: 0; accent-color: #000; }
+
+.receipt-btn {
+  display: grid; place-items: center;
+  width: 100%; height: 3.2em;
+  border: 1.5px dashed #000; border-radius: 0;
+  background: #fff; color: #000;
+  font: inherit; font-weight: 700; letter-spacing: 0.2em; text-transform: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.receipt-btn:hover { background: #f2f2f2; }
+.receipt-btn-solid { margin-top: 0.45em; border-style: solid; background: #000; color: #fff; }
+.receipt-btn-solid:hover { background: #333; }
+.receipt-btn:focus-visible, .receipt-check input:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+.receipt-error { text-align: center; font-weight: 700; }
+
+.receipt-links { display: flex; justify-content: space-between; gap: 1em; font-size: 0.92em; }
+.receipt-links a { color: #000; text-underline-offset: 3px; }
+
+.barcode {
+  height: 3.6em; width: 78%; margin: 0 auto;
+  background: repeating-linear-gradient(90deg,
+    #000 0 2px, #fff 2px 4px, #000 4px 5px, #fff 5px 8px, #000 8px 11px, #fff 11px 12px,
+    #000 12px 13px, #fff 13px 16px, #000 16px 18px, #fff 18px 19px, #000 19px 20px, #fff 20px 23px);
+}
+.receipt-foot { text-align: center; font-size: 0.92em; letter-spacing: 0.12em; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

@@ -6,3 +6,6 @@ target/
 
 # Editor settings
 .vscode/
+
+# Duplicate copies made by Finder / iCloud sync, e.g. "index 2.html"
+* 2.*
