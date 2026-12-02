@@ -108,20 +108,26 @@ receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between th
 .receipt-form { display: grid; gap: 0.85em; }
 .receipt-form-compact { gap: 0.6em; } /* create account has the most fields */
 
-/* a field: label on top at the left, value below on the right; a signature line appears while typing */
+/* Text fields: one style on the receipts and the report sheets (dropdowns keep their box).
+   Label on top at the left, value below on the right, printed bold over a signature line
+   that's always there. The line thickens on the field you're typing in. */
 .receipt-line { display: grid; gap: 0.2em; }
-.receipt-line input {
+.receipt-line input, .sheet-input {
   width: 100%; min-width: 0;
+  height: calc(1.8em + 1.5px); /* fixed, so the thicker line moves nothing */
   padding: 0.15em 0;
-  border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; /* the line only shows while typing */
+  border: 0; border-bottom: 1.5px solid var(--receipt-ink); border-radius: 0;
   background: none; color: var(--receipt-ink);
-  font: inherit; text-align: right; letter-spacing: 0.04em;
+  font: inherit; font-weight: 700; text-align: right; letter-spacing: inherit;
 }
-.receipt-line input:focus { outline: none; border-bottom-color: var(--receipt-ink); }
+.receipt-line input:focus, .sheet-input:focus { outline: none; border-bottom-width: 3px; }
+.receipt-line input::placeholder, .sheet-input::placeholder { font-weight: 400; color: rgba(19, 26, 51, .55); }
+.sheet-input[type="search"] { -webkit-appearance: none; appearance: none; }
+.sheet-input::-webkit-datetime-edit { margin-left: auto; } /* dates sit on the right like every other value */
+.sheet-input::-webkit-date-and-time-value { text-align: right; }
+.surname { text-transform: uppercase; } /* last names always print in capitals, typed ones too */
 /* typed values print bold, even when the browser autofills */
 .receipt, .receipt input, .receipt button { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-.receipt-line input { font-weight: 700; }
-.receipt-line input::placeholder { font-weight: 400; }
 /* a printed value (not a field), laid out exactly like a filled-in one */
 .receipt-value { padding: 0.15em 0; border-bottom: 1.5px solid transparent; text-align: right; font-weight: 700; text-transform: none; }
 /* passwords show * instead of dots: Receipt Mask draws the browser's dot characters
@@ -133,10 +139,13 @@ receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between th
   unicode-range: U+2022, U+25CF;
 }
 .receipt-line input[type="password"],
-.receipt-line input[type="password"]:-webkit-autofill {
+.receipt-line input[type="password"]:-webkit-autofill,
+.sheet-input[type="password"],
+.sheet-input[type="password"]:-webkit-autofill {
   font-family: "Receipt Mask", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 }
-.receipt-line input:-webkit-autofill {
+.receipt-line input:-webkit-autofill,
+.sheet-input:-webkit-autofill {
   -webkit-text-fill-color: var(--receipt-ink);
   box-shadow: 0 0 0 100px #fff inset; /* hides the autofill background tint */
   font: inherit; font-weight: 700;
@@ -167,7 +176,8 @@ receipt-footer .receipt-links { padding: 1.3em 0; } /* breathing room between th
 .receipt-links a { color: var(--receipt-ink); text-underline-offset: 3px; }
 .receipt-links > :only-child { margin: 0 auto; } /* a single item sits in the middle */
 
-.barcode {
+.receipt-barcode { display: block; height: 2.4em; width: 100%; fill: var(--receipt-ink); } /* scans as "vHuman" */
+.barcode { /* decorative stripes, on the employee badge */
   height: 2.4em; width: 100%;
   background: repeating-linear-gradient(90deg,
     var(--receipt-ink) 0 2px, #fff 2px 4px, var(--receipt-ink) 4px 5px, #fff 5px 8px, var(--receipt-ink) 8px 11px, #fff 11px 12px,
@@ -263,6 +273,15 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
   font-weight: 700; letter-spacing: 0.06em; text-indent: 0.06em; text-decoration: none;
 }
 .sheet-avatar:hover { background: #26315a; }
+.sheet-signout { /* just the sign-out symbol, no circle */
+  flex: none; display: grid; place-items: center;
+  height: 2.9em; padding: 0 0.15em; color: var(--receipt-ink);
+}
+.sheet-signout:hover { color: #3a4673; }
+.sheet-signout-icon { /* the symbol drawn a size up and outlined, so its lines weigh about as much as the bold type beside it */
+  width: 1.6em; height: auto;
+  fill: currentColor; stroke: currentColor; stroke-width: 80; stroke-linejoin: round;
+}
 .sheet-foot > :last-child { text-align: right; }
 
 .sheet-title { display: flex; align-items: flex-end; justify-content: space-between; gap: 2em; }
@@ -311,8 +330,8 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
 .sheet-bars li:nth-child(even),
 .sheet-table tbody tr:nth-child(even) td { background: var(--band); }
 
-/* colored ink stamps for status: red is a problem, amber is running out, blue is a role or
-   access change, violet is an invite, green is good news, gray is closed out */
+/* colored ink stamps for status: red is a problem, amber is running out, blue is an access
+   change, violet is an invite, green is good news, gray is closed out */
 .sheet-tag {
   --tag: var(--receipt-ink);
   display: inline-block; flex: none;
@@ -369,25 +388,22 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
 .sheet-filter-tabs a:hover, .sheet-filter-tabs button:hover { background: #eef0f6; }
 .sheet-filter-tabs a[aria-current="page"], .sheet-filter-tabs button[aria-selected="true"] { background: var(--receipt-ink); color: #fff; }
 .sheet-filter-tabs button:focus-visible { outline: 2px solid var(--receipt-ink); outline-offset: 3px; }
-.sheet-filters { display: grid; grid-template-columns: 14em 14em 1fr auto; gap: 0.8em; } /* department, role, search box, search button */
+.sheet-filters { display: grid; grid-template-columns: 14em 14em 1fr auto; align-items: end; gap: 0.8em; } /* department, access level, search box, search button; the fields' lines sit level with the button's bottom */
 .sheet-filters .sheet-btn { height: 2.5em; }
-.sheet-input, .sheet-select {
-  height: 2.5em; padding: 0 0.8em;
-  border: 1.5px solid var(--receipt-ink); border-radius: 0;
-  background: #fff; color: var(--receipt-ink); font: inherit;
-}
-.sheet-input { width: 100%; }
-.sheet-input::placeholder { color: rgba(19, 26, 51, .55); }
+.sheet-input { height: 2.5em; } /* as tall as the dropdowns and buttons, so a line and a box in one row end level */
 .sheet-select {
-  -webkit-appearance: none; appearance: none; padding-right: 2.2em; cursor: pointer;
+  height: 2.5em; padding: 0 2.2em 0 0.8em;
+  border: 1.5px solid var(--receipt-ink); border-radius: 0;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23131a33' stroke-width='1.6'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E") no-repeat right 0.7em center / 0.85em;
+  color: var(--receipt-ink); font: inherit;
 }
-.sheet-input:focus, .sheet-select:focus { outline: 2px solid var(--receipt-ink); outline-offset: 2px; }
+.sheet-select:focus { outline: 2px solid var(--receipt-ink); outline-offset: 2px; }
 
 .sheet-sub { display: block; font-size: 0.85em; color: rgba(19, 26, 51, .7); }
 .sheet-muted { color: rgba(19, 26, 51, .45); }
-.sheet-person { text-decoration: none; }
-.sheet-person:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.sheet-person, .sheet-name a { text-decoration: none; } /* a name links to the profile; it underlines on hover */
+.sheet-person:hover b, .sheet-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .sheet-table .sheet-check { width: 2.6em; }
 .sheet-table .sheet-flag { width: 1.4em; padding-left: 0; padding-right: 0; }
 .sheet-flag .sheet-dot { margin-right: 0; cursor: help; }
@@ -397,7 +413,11 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
 .sheet-check input { width: 1.05em; height: 1.05em; margin: 0; vertical-align: middle; accent-color: var(--receipt-ink); }
 .sheet-table td { vertical-align: middle; }
 
-.sheet-pagination { display: flex; align-items: center; justify-content: space-between; gap: 1em; text-transform: uppercase; letter-spacing: 0.06em; }
+.sheet-pagination { /* count, page numbers truly centered, then the dot key */
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1em;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.sheet-pagination > :last-child { justify-self: end; }
 .sheet-pages { display: flex; align-items: center; gap: 0.35em; }
 .sheet-pages a, .sheet-pages span { min-width: 2.2em; padding: 0.3em 0.6em; text-align: center; }
 .sheet-pages a { text-decoration: none; border: 1px solid transparent; }
@@ -420,39 +440,57 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
 .sheet-filters .sheet-select { width: auto; }
 
 /* profile: a printed staff badge beside ledger-style details */
-.sheet-profile { display: grid; grid-template-columns: 21em minmax(0, 1fr); gap: 1em 3em; align-items: start; }
-.sheet-profile > .sheet-crumbs { grid-column: 1 / -1; margin: 0; } /* its own line above the badge and the details */
-.sheet-profile-main { display: grid; gap: 1.4em; }
-.sheet-panel { display: grid; gap: 1.6em; }
+.sheet-profile { /* fills the rest of the page, so the badge runs down to the bottom */
+  flex: 1 0 auto;
+  display: grid; grid-template-columns: 23em minmax(0, 1fr); gap: 1em 3em; align-items: start;
+}
+.sheet-profile-main { display: grid; gap: 1.1em; }
+.sheet-panel { display: grid; gap: 1.3em; }
 .sheet-panel[hidden] { display: none; }
 .sheet-print-only { display: none; }
-.sheet-badge { border: 1.5px solid var(--receipt-ink); text-align: center; }
+.sheet-badge { /* full height: details at the top, the barcode at the very bottom */
+  align-self: stretch; display: flex; flex-direction: column;
+  border: 1.5px solid var(--receipt-ink); text-align: center;
+}
 .sheet-badge-top {
   display: flex; align-items: center; justify-content: center; gap: 0.6em; padding: 0.7em;
   background: var(--receipt-ink); color: #fff; font-weight: 700; letter-spacing: 0.25em; text-indent: 0.25em;
 }
-.sheet-badge-photo {
-  display: grid; place-items: center; width: 3.4em; height: 3.4em; margin: 0.9em auto 0.5em;
-  border-radius: 50%; background: var(--receipt-ink); color: #fff;
-  font-size: 1.6em; font-weight: 700; letter-spacing: 0.06em; text-indent: 0.06em;
+.sheet-badge-body { /* who they are, then the facts; spare height is shared out evenly, not piled above the barcode */
+  flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 1em;
+  padding: 1.4em 1.4em 1.1em;
 }
-.sheet-badge-name { font-size: 1.2em; font-weight: 700; }
+.sheet-badge-photo {
+  display: grid; place-items: center; width: 3em; height: 3em; margin: 0 auto 0.3em; /* about 8.4em across */
+  border-radius: 50%; background: var(--receipt-ink); color: #fff;
+  font-size: 2.8em; font-weight: 700; letter-spacing: 0.06em; text-indent: 0.06em;
+}
+.sheet-badge-name { font-size: 1.3em; font-weight: 700; }
 .sheet-badge-title { color: rgba(19, 26, 51, .75); }
-.sheet-badge-grid { display: grid; grid-template-columns: 1fr 1fr; margin: 1.3em 1.4em 0; border-top: 1px solid var(--receipt-ink); text-align: left; }
-.sheet-badge-grid div { padding: 0.55em 0; }
+.sheet-badge-contact { list-style: none; margin: 0.8em 0 0; padding: 0; display: grid; gap: 0.15em; font-size: 0.9em; }
+.sheet-badge-contact a { text-decoration: none; }
+.sheet-badge-contact a:hover { text-decoration: underline; }
+.sheet-badge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1em; margin: 0; border-top: 1px solid var(--receipt-ink); text-align: left; }
+.sheet-badge-grid div { padding: 0.4em 0; }
+.sheet-badge-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; text-align: center; } /* an odd one out gets its own centred line */
 .sheet-badge-grid dt, .sheet-details dt { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(19, 26, 51, .7); }
 .sheet-badge-grid dd { font-weight: 700; }
-.sheet .sheet-badge .barcode { width: auto; height: 2.6em; margin: 1em 1.4em 1.4em; }
+.sheet .sheet-badge .barcode { flex: none; width: auto; height: 2.4em; margin: 0 1.4em 1.2em; }
 
 /* details printed as a ledger: label left, value right, a band on every other row */
 .sheet-details { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--receipt-ink); border-bottom: 1px solid var(--receipt-ink); }
-.sheet-details > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2em; padding: 0.6em 0.9em; }
+.sheet-details > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1.2em; padding: 0.5em 0.9em; }
 .sheet-details > div:nth-child(odd) { border-right: 1px solid rgba(19, 26, 51, .2); }
 .sheet-details > div:nth-child(4n+3), .sheet-details > div:nth-child(4n+4) { background: var(--band); }
 .sheet-details dt { flex: none; }
 .sheet-details dd { text-align: right; font-weight: 700; }
 .sheet-details dd .sheet-sub { font-weight: 400; }
 .sheet-details dd .sheet-tag { margin-right: 0.4em; }
+/* two short ledgers side by side, each a single column banded on every other row */
+.sheet-details-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.6em; }
+.sheet-details-single { grid-template-columns: minmax(0, 1fr); }
+.sheet-details-single > div:nth-child(n) { border-right: 0; background: none; }
+.sheet-details-single > div:nth-child(even) { background: var(--band); }
 
 .sheet-log li > p { flex: 1; min-width: 0; }
 .sheet-log .sheet-tag { min-width: 7.4em; text-align: center; margin-right: 1em; }
@@ -515,7 +553,7 @@ sheet-footer { display: block; flex: none; margin: 0 2.4em; padding-bottom: 1.3e
   .sheet-panel[hidden] { display: grid; }
   .sheet-print-only { display: block; margin-top: 0.6em; }
   sheet-header, sheet-footer { margin: 0; }
-  .sheet-details > div:nth-child(4n+3), .sheet-details > div:nth-child(4n+4), .sheet-list li:nth-child(even) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet-details > div:nth-child(4n+3), .sheet-details > div:nth-child(4n+4), .sheet-details-single > div:nth-child(even), .sheet-list li:nth-child(even) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
 /* settings */

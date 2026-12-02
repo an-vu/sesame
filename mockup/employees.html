@@ -48,12 +48,12 @@
             <option>People</option>
             <option>Sales</option>
           </select>
-          <label class="sr-only" for="role">Role</label>
-          <select class="sheet-select" id="role" name="role">
-            <option>All roles</option>
-            <option>Administrator</option>
-            <option>Manager</option>
-            <option>Member</option>
+          <label class="sr-only" for="access">Access</label>
+          <select class="sheet-select" id="access" name="access">
+            <option>All access levels</option>
+            <option>Level 1</option>
+            <option>Level 2</option>
+            <option>Level 3</option>
           </select>
           <label class="sr-only" for="q">Search people</label>
           <input class="sheet-input" id="q" name="q" type="search" placeholder="Search by name, email or ID">
@@ -69,7 +69,7 @@
             <th>Name</th>
             <th>ID</th>
             <th>Department</th>
-            <th>Role</th>
+            <th>Access</th>
             <th>Status</th>
             <th>2FA</th>
             <th>Last active</th>
@@ -80,10 +80,10 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Jessica Nguyen"></td>
             <td class="sheet-flag"></td>
-            <td><a class="sheet-person" href="employee.html"><b>Jessica Nguyen</b><span class="sheet-sub">jessica.nguyen@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Jessica NGUYEN</b><span class="sheet-sub">jessica.nguyen@vhumanstudios.com</span></a></td>
             <td>E-10482</td>
             <td>Engineering<span class="sheet-sub">Senior software engineer</span></td>
-            <td>Manager</td>
+            <td>Level 2</td>
             <td><span class="sheet-tag tag-green">Active</span></td>
             <td>On</td>
             <td>12 minutes ago</td>
@@ -92,10 +92,10 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Marcus Bell"></td>
             <td class="sheet-flag"></td>
-            <td><a class="sheet-person" href="employee.html"><b>Marcus Bell</b><span class="sheet-sub">marcus.bell@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Marcus BELL</b><span class="sheet-sub">marcus.bell@vhumanstudios.com</span></a></td>
             <td>E-10377</td>
             <td>Sales<span class="sheet-sub">Account executive</span></td>
-            <td>Member</td>
+            <td>Level 1</td>
             <td><span class="sheet-tag tag-green">Active</span></td>
             <td>On</td>
             <td>1 hour ago</td>
@@ -104,22 +104,22 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Emily Carter"></td>
             <td class="sheet-flag"><span class="sheet-dot dot-yellow" role="img" aria-label="Two-step verification is off" title="Two-step verification is off"></span></td>
-            <td><a class="sheet-person" href="employee.html"><b>Emily Carter</b><span class="sheet-sub">emily.carter@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Emily CARTER</b><span class="sheet-sub">emily.carter@vhumanstudios.com</span></a></td>
             <td>E-10291</td>
             <td>Design<span class="sheet-sub">Product designer</span></td>
-            <td>Member</td>
+            <td>Level 1</td>
             <td><span class="sheet-tag tag-amber">On leave</span></td>
             <td>Off</td>
             <td>Oct 9</td>
             <td class="sheet-end"><a href="employee-edit.html">Edit</a></td>
           </tr>
           <tr>
-            <td class="sheet-check"><input type="checkbox" aria-label="Select Daniel Park"></td>
+            <td class="sheet-check"><input type="checkbox" aria-label="Select Daniel Brooks"></td>
             <td class="sheet-flag"><span class="sheet-dot dot-yellow" role="img" aria-label="Two-step verification is off" title="Two-step verification is off"></span></td>
-            <td><a class="sheet-person" href="employee.html"><b>Daniel Park</b><span class="sheet-sub">daniel.park@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Daniel BROOKS</b><span class="sheet-sub">daniel.brooks@vhumanstudios.com</span></a></td>
             <td>E-10655</td>
             <td>Finance<span class="sheet-sub">Financial analyst</span></td>
-            <td>Member</td>
+            <td>Level 1</td>
             <td><span class="sheet-tag tag-green">Active</span></td>
             <td>Off</td>
             <td>3 hours ago</td>
@@ -128,10 +128,10 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Amy Tanaka"></td>
             <td class="sheet-flag"></td>
-            <td><a class="sheet-person" href="employee.html"><b>Amy Tanaka</b><span class="sheet-sub">amy.tanaka@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Amy TANAKA</b><span class="sheet-sub">amy.tanaka@vhumanstudios.com</span></a></td>
             <td>E-10118</td>
             <td>Engineering<span class="sheet-sub">Engineering manager</span></td>
-            <td>Manager</td>
+            <td>Level 2</td>
             <td><span class="sheet-tag tag-green">Active</span></td>
             <td>On</td>
             <td>Yesterday</td>
@@ -140,10 +140,10 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Kevin Tran"></td>
             <td class="sheet-flag"><span class="sheet-dot dot-yellow" role="img" aria-label="Invite expires tomorrow" title="Invite expires tomorrow"></span></td>
-            <td><a class="sheet-person" href="employee.html"><b>Kevin Tran</b><span class="sheet-sub">kevin.tran@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Kevin TRAN</b><span class="sheet-sub">kevin.tran@vhumanstudios.com</span></a></td>
             <td>E-10871</td>
             <td>Operations<span class="sheet-sub">Logistics coordinator</span></td>
-            <td>Member</td>
+            <td>Level 1</td>
             <td><span class="sheet-tag tag-violet">Invited</span></td>
             <td><span class="sheet-muted">&mdash;</span></td>
             <td>Never</td>
@@ -152,22 +152,22 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Hannah Whitaker"></td>
             <td class="sheet-flag"></td>
-            <td><a class="sheet-person" href="employee.html"><b>Hannah Whitaker</b><span class="sheet-sub">hannah.whitaker@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Hannah WHITAKER</b><span class="sheet-sub">hannah.whitaker@vhumanstudios.com</span></a></td>
             <td>E-10204</td>
             <td>People<span class="sheet-sub">HR business partner</span></td>
-            <td>Administrator</td>
+            <td>Level 3</td>
             <td><span class="sheet-tag tag-green">Active</span></td>
             <td>On</td>
             <td>26 minutes ago</td>
             <td class="sheet-end"><a href="employee-edit.html">Edit</a></td>
           </tr>
           <tr>
-            <td class="sheet-check"><input type="checkbox" aria-label="Select Ryan Cho"></td>
+            <td class="sheet-check"><input type="checkbox" aria-label="Select Ryan Cooper"></td>
             <td class="sheet-flag"><span class="sheet-dot dot-red" role="img" aria-label="Locked after 5 failed sign-ins" title="Locked after 5 failed sign-ins"></span></td>
-            <td><a class="sheet-person" href="employee.html"><b>Ryan Cho</b><span class="sheet-sub">ryan.cho@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Ryan COOPER</b><span class="sheet-sub">ryan.cooper@vhumanstudios.com</span></a></td>
             <td>E-10533</td>
             <td>Engineering<span class="sheet-sub">Site reliability engineer</span></td>
-            <td>Member</td>
+            <td>Level 1</td>
             <td><span class="sheet-tag tag-red">Locked</span></td>
             <td>On</td>
             <td>Today, 8:58 AM</td>
@@ -176,22 +176,22 @@
           <tr>
             <td class="sheet-check"><input type="checkbox" aria-label="Select Grace Kim"></td>
             <td class="sheet-flag"></td>
-            <td><a class="sheet-person" href="employee.html"><b>Grace Kim</b><span class="sheet-sub">grace.kim@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Grace KIM</b><span class="sheet-sub">grace.kim@vhumanstudios.com</span></a></td>
             <td>E-10719</td>
             <td>Marketing<span class="sheet-sub">Content strategist</span></td>
-            <td>Member</td>
+            <td>Level 1</td>
             <td><span class="sheet-tag tag-green">Active</span></td>
             <td>On</td>
             <td>Yesterday</td>
             <td class="sheet-end"><a href="employee-edit.html">Edit</a></td>
           </tr>
           <tr>
-            <td class="sheet-check"><input type="checkbox" aria-label="Select Brian Watanabe"></td>
+            <td class="sheet-check"><input type="checkbox" aria-label="Select Brian Walsh"></td>
             <td class="sheet-flag"></td>
-            <td><a class="sheet-person" href="employee.html"><b>Brian Watanabe</b><span class="sheet-sub">brian.watanabe@vhumanstudios.com</span></a></td>
+            <td><a class="sheet-person" href="employee.html"><b>Brian WALSH</b><span class="sheet-sub">brian.walsh@vhumanstudios.com</span></a></td>
             <td>E-10046</td>
             <td>Customer support<span class="sheet-sub">Support lead</span></td>
-            <td>Manager</td>
+            <td>Level 2</td>
             <td><span class="sheet-tag tag-gray">Deactivated</span></td>
             <td><span class="sheet-muted">&mdash;</span></td>
             <td>Nov 28</td>
@@ -202,7 +202,6 @@
 
       <div class="sheet-pagination">
         <p>Showing 1–10 of 1,284</p>
-        <p class="sheet-key"><span class="sheet-dot dot-red" aria-hidden="true"></span>Needs action <span class="sheet-dot dot-yellow" aria-hidden="true"></span>Heads-up</p>
         <nav class="sheet-pages" aria-label="Pages">
           <span aria-disabled="true">Previous</span>
           <a href="employees.html" aria-current="page">1</a>
@@ -212,6 +211,7 @@
           <a href="employees.html">129</a>
           <a href="employees.html">Next</a>
         </nav>
+        <p class="sheet-key"><span class="sheet-dot dot-red" aria-hidden="true"></span>Needs action <span class="sheet-dot dot-yellow" aria-hidden="true"></span>Heads-up</p>
       </div>
     </div>
 

@@ -35,7 +35,7 @@
             </div>
             <div class="sheet-field">
               <label for="last">Last name</label>
-              <input class="sheet-input" id="last" name="last" type="text" required>
+              <input class="sheet-input surname" id="last" name="last" type="text" required>
             </div>
             <div class="sheet-field wide">
               <label for="email">Work email</label>
@@ -64,7 +64,7 @@
             </div>
             <div class="sheet-field">
               <label for="manager">Manager</label>
-              <select class="sheet-select" id="manager" name="manager"><option selected>No manager</option><option>Amy Tanaka</option><option>Hannah Whitaker</option><option>Brian Watanabe</option></select>
+              <select class="sheet-select" id="manager" name="manager"><option selected>No manager</option><option>Amy TANAKA</option><option>Hannah WHITAKER</option><option>Brian WALSH</option></select>
             </div>
             <div class="sheet-field">
               <label for="location">Location</label>
@@ -92,19 +92,19 @@
           </div>
           <div class="sheet-fields">
             <fieldset class="sheet-field wide">
-              <legend>Role</legend>
+              <legend>Access level</legend>
               <div class="sheet-choices">
               <label class="sheet-choice">
-                <input type="radio" name="role" checked>
-                <span><b>Member</b><span class="sheet-sub">Can view the directory and edit their own profile</span></span>
+                <input type="radio" name="access" checked>
+                <span><b>Level 1</b><span class="sheet-sub">Can view the directory and edit their own profile</span></span>
               </label>
               <label class="sheet-choice">
-                <input type="radio" name="role">
-                <span><b>Manager</b><span class="sheet-sub">Can also view and edit people in their department</span></span>
+                <input type="radio" name="access">
+                <span><b>Level 2</b><span class="sheet-sub">Can also view and edit people in their department</span></span>
               </label>
               <label class="sheet-choice">
-                <input type="radio" name="role">
-                <span><b>Administrator</b><span class="sheet-sub">Full access, including roles, settings and deactivating accounts</span></span>
+                <input type="radio" name="access">
+                <span><b>Level 3</b><span class="sheet-sub">Full access, including access levels, settings and deactivating accounts</span></span>
               </label>
               </div>
             </fieldset>
