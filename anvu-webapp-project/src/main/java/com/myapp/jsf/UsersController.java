@@ -31,9 +31,9 @@ public class UsersController implements Serializable {
     private EntityManagerFactory emf = null;
 
     private Users current;
-    private DataModel items = null;
+    private DataModel<Users> items = null;
     private UsersJpaController jpaController = null;
-    private PaginationHelper pagination;
+    private PaginationHelper<Users> pagination;
     private int selectedItemIndex;
 
     public UsersController() {
@@ -54,9 +54,9 @@ public class UsersController implements Serializable {
         return jpaController;
     }
 
-    public PaginationHelper getPagination() {
+    public PaginationHelper<Users> getPagination() {
         if (pagination == null) {
-            pagination = new PaginationHelper(10) {
+            pagination = new PaginationHelper<Users>(10) {
 
                 @Override
                 public int getItemsCount() {
@@ -64,8 +64,8 @@ public class UsersController implements Serializable {
                 }
 
                 @Override
-                public DataModel createPageDataModel() {
-                    return new ListDataModel(getJpaController().findUsersEntities(getPageSize(), getPageFirstItem()));
+                public DataModel<Users> createPageDataModel() {
+                    return new ListDataModel<>(getJpaController().findUsersEntities(getPageSize(), getPageFirstItem()));
                 }
             };
         }
@@ -78,7 +78,7 @@ public class UsersController implements Serializable {
     }
 
     public String prepareView() {
-        current = (Users) getItems().getRowData();
+        current = getItems().getRowData();
         selectedItemIndex = pagination.getPageFirstItem() + getItems().getRowIndex();
         return "View";
     }
@@ -101,7 +101,7 @@ public class UsersController implements Serializable {
     }
 
     public String prepareEdit() {
-        current = (Users) getItems().getRowData();
+        current = getItems().getRowData();
         selectedItemIndex = pagination.getPageFirstItem() + getItems().getRowIndex();
         return "Edit";
     }
@@ -118,7 +118,7 @@ public class UsersController implements Serializable {
     }
 
     public String destroy() {
-        current = (Users) getItems().getRowData();
+        current = getItems().getRowData();
         selectedItemIndex = pagination.getPageFirstItem() + getItems().getRowIndex();
         performDestroy();
         recreatePagination();
@@ -163,7 +163,7 @@ public class UsersController implements Serializable {
         }
     }
 
-    public DataModel getItems() {
+    public DataModel<Users> getItems() {
         if (items == null) {
             items = getPagination().createPageDataModel();
         }
@@ -199,7 +199,7 @@ public class UsersController implements Serializable {
     }
 
     @FacesConverter(forClass = Users.class)
-    public static class UsersControllerConverter implements Converter {
+    public static class UsersControllerConverter implements Converter<Object> {
 
         @Override
         public Object getAsObject(FacesContext facesContext, UIComponent component, String value) {

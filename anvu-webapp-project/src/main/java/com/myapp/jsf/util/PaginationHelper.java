@@ -2,7 +2,7 @@ package com.myapp.jsf.util;
 
 import jakarta.faces.model.DataModel;
 
-public abstract class PaginationHelper {
+public abstract class PaginationHelper<T> {
 
     private int pageSize;
     private int page;
@@ -13,7 +13,7 @@ public abstract class PaginationHelper {
 
     public abstract int getItemsCount();
 
-    public abstract DataModel createPageDataModel();
+    public abstract DataModel<T> createPageDataModel();
 
     public int getPageFirstItem() {
         return page * pageSize;

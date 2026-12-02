@@ -10,7 +10,7 @@ import com.myapp.session.exceptions.RollbackFailureException;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import java.io.Serializable;
-import jakarta.persistence.Query;
+import jakarta.persistence.TypedQuery;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Root;
@@ -122,9 +122,9 @@ public class UsersJpaController implements Serializable {
     private List<Users> findUsersEntities(boolean all, int maxResults, int firstResult) {
         EntityManager em = getEntityManager();
         try {
-            CriteriaQuery cq = em.getCriteriaBuilder().createQuery();
+            CriteriaQuery<Users> cq = em.getCriteriaBuilder().createQuery(Users.class);
             cq.select(cq.from(Users.class));
-            Query q = em.createQuery(cq);
+            TypedQuery<Users> q = em.createQuery(cq);
             if (!all) {
                 q.setMaxResults(maxResults);
                 q.setFirstResult(firstResult);
@@ -147,11 +147,10 @@ public class UsersJpaController implements Serializable {
     public int getUsersCount() {
         EntityManager em = getEntityManager();
         try {
-            CriteriaQuery cq = em.getCriteriaBuilder().createQuery();
+            CriteriaQuery<Long> cq = em.getCriteriaBuilder().createQuery(Long.class);
             Root<Users> rt = cq.from(Users.class);
             cq.select(em.getCriteriaBuilder().count(rt));
-            Query q = em.createQuery(cq);
-            return ((Long) q.getSingleResult()).intValue();
+            return em.createQuery(cq).getSingleResult().intValue();
         } finally {
             em.close();
         }
